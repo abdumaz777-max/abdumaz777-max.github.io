@@ -64,13 +64,23 @@ $$('form.order').forEach(f=>{
   err.textContent='';
   const cm=f.comment?f.comment.value.trim():'';
   const pc=f.promo?f.promo.value.trim().toUpperCase():'',pv=pc&&CFG.promos[pc];
-  const msg=`Заявка с сайта TechShop\nИмя: ${name}\nТелефон: ${tel.trim()}\nТовар: ${f.product.value}${pc?'\nПромокод: '+pc+(pv?' ('+pv+')':''):''}${cm?'\nКомментарий: '+cm:''}`;
+  const pr=withPromo(f);
+  const msg=`Заявка с сайта TechShop\nИмя: ${name}\nТелефон: ${tel.trim()}\nТовар: ${f.product.value}${pr?'\nЦена: '+pr.txt:''}${pc?'\nПромокод: '+pc+(pv?' ('+pv+')':''):''}${cm?'\nКомментарий: '+cm:''}`;
   try{sessionStorage.setItem('ts_order',msg)}catch(_){}
   track('generate_lead',{item:f.product.value});
   try{window.open('https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg),'_blank')}catch(_){}
   location.href='thanks.html';
  });
 });
+// цена выбранного товара с учётом промокода
+const som=n=>n.toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0сом';
+function withPromo(f){const o=f.product&&f.product.selectedOptions[0],base=o&&+o.dataset.price;if(!base)return null;
+ const v=f.promo?f.promo.value.trim().toUpperCase():'',d=v&&CFG.promos[v],m=d&&String(d).match(/(\d+)\s*%/),pct=m?+m[1]:0;
+ const fin=Math.round(base*(100-pct)/100);return {base,fin,pct,txt:pct?som(base)+' → '+som(fin)+' с промокодом':som(base)}}
+function showSum(f){let el=f.querySelector('.sum');if(!el){el=document.createElement('p');el.className='sum';el.setAttribute('aria-live','polite');f.querySelector('.err').before(el)}
+ const r=withPromo(f);el.hidden=!r;if(r)el.innerHTML=r.pct?`Итого: <s>${som(r.base)}</s> <b>${som(r.fin)}</b> <span>−${r.pct}%</span>`:`Итого: <b>${som(r.base)}</b>`}
+$$('form.order').forEach(f=>{if(!f.product)return;['change','input'].forEach(ev=>f.addEventListener(ev,()=>showSum(f)));showSum(f)});
+if(dlg)$$('[data-order]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>showSum($('form',dlg)),0)));
 // промокод: проверка на лету и подстановка из ссылки ?promo=КОД
 {const P={};for(const k in CFG.promos)P[k.toUpperCase()]=CFG.promos[k];CFG.promos=P;
  let saved='';try{saved=(params.get('promo')||sessionStorage.getItem('ts_promo')||'').toUpperCase()}catch(_){}

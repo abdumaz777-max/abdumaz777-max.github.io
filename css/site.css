@@ -336,3 +336,9 @@ html.theme-anim body,html.theme-anim body *{transition:background-color .4s ease
 .promo-st{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:var(--mute);pointer-events:none;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .promo.ok input{border-color:var(--acc)}.promo.ok .promo-st{color:var(--acc-d)}
 .promo.bad .promo-st{color:#e0533a}
+/* цены */
+.pnow{white-space:nowrap}.pold{color:var(--mute);font:500 .78em 'Manrope',sans-serif;margin-left:8px;white-space:nowrap}
+.pcut{display:inline-block;margin-left:8px;background:#ff5a3c;color:#fff;font:700 12px 'Manrope',sans-serif;padding:3px 7px;border-radius:7px;vertical-align:middle}
+.card .pr b{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 0}.card .pr .pcut{display:none}
+.price .pcut{font-size:14px;padding:4px 9px}
+.sum{margin:0;font-weight:600}.sum b{font:700 20px 'Unbounded',sans-serif;color:var(--ink)}.sum s{color:var(--mute);margin-right:4px}.sum span{background:var(--acc);color:#fff;font-size:12px;padding:3px 7px;border-radius:7px;margin-left:6px;vertical-align:middle}
