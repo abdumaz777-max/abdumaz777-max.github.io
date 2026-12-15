@@ -354,3 +354,14 @@ html.theme-anim body,html.theme-anim body *{transition:background-color .4s ease
 [data-theme=dark] .show.light .spin-hint{color:#eef1f2;background:rgba(14,16,18,.55);border-color:rgba(255,255,255,.14)}
 .spin3d.used .spin-hint,.mspin.used .spin-hint{opacity:0}
 @keyframes hintnudge{0%,100%{transform:translateX(-50%)}50%{transform:translateX(calc(-50% + 6px))}}
+/* телефон: нижняя панель непрозрачная, текст блока сборки не уходит под неё */
+@media (max-width:700px){
+ .mbar{background:#fff}
+ .show .pin{grid-template-rows:42svh auto;padding-bottom:calc(92px + env(safe-area-inset-bottom));height:100svh}
+ .show .stage{height:42svh}
+ .show h1,.show h2{min-height:0;margin-bottom:.3em}
+ .show .copy{min-height:0;margin-bottom:12px}
+ .show .bar{margin-top:14px}
+}
+@media (max-width:700px){.show .row{display:none}.show .bar{margin-top:6px}}
+@media (max-width:700px) and (max-height:700px){.show .pin{grid-template-rows:38svh auto;padding-top:96px}.show .stage{height:38svh}.show h1,.show h2{font-size:min(7.6vw,32px)}.show .copy{font-size:14px}}

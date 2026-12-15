@@ -71,7 +71,7 @@ function build(THREE,RBox,Room){
 
  // камера и вращение
  let W=0,H=0;function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h||(w===W&&h===H))return;W=w;H=h;r.setSize(W,H,false);cam.aspect=W/H;
-  const fit=.86*Math.max(19/(2*Math.tan(cam.fov*Math.PI/360)*cam.aspect),8/(2*Math.tan(cam.fov*Math.PI/360)));cam.position.set(0,fit*.62,fit*.82);cam.lookAt(0,0,0);dirty=true}
+  const fit=(cam.aspect<1.8?1.3:.86)*Math.max(19/(2*Math.tan(cam.fov*Math.PI/360)*cam.aspect),8/(2*Math.tan(cam.fov*Math.PI/360)));cam.position.set(0,fit*.62,fit*.82);cam.lookAt(0,0,0);dirty=true}
  new ResizeObserver(size).observe(box);
  let yaw=-.5,pitch=0,vy=0,drag=null,idle=0,dirty=true,last=performance.now();
  const cv=r.domElement;cv.style.touchAction='pan-y';
