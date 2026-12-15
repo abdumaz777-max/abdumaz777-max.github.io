@@ -95,6 +95,7 @@ const again=$('#again');
 if(again){let m='';try{m=sessionStorage.getItem('ts_order')||''}catch(_){}
  again.href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(m||'Здравствуйте! Оставил(а) заявку на сайте TechShop.')}
 
+window.TS={CFG,track,lenis,som};
 // подсветка за курсором и лёгкий 3D-наклон карточек (только мышь)
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  document.querySelectorAll('.card,.case,.ctile').forEach(el=>{
