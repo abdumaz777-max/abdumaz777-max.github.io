@@ -309,7 +309,7 @@ html.intro-reveal body>*:not(#intro):not(script){transition:transform 1.3s cubic
 html[data-theme=dark]{color-scheme:dark;--bg:#0c0e10;--card:#15181b;--line:#262b30;--ink:#eceff1;--mute:#98a1a7;--soft:#0f2b28;--acc-d:#3fd8c6}
 html.theme-anim body,html.theme-anim body *{transition:background-color .4s ease,border-color .4s ease,color .3s ease!important}
 [data-theme=dark] .hdr,[data-theme=dark] .cats,[data-theme=dark] .trust,[data-theme=dark] .chips button,[data-theme=dark] .case,[data-theme=dark] .map,[data-theme=dark] form,[data-theme=dark] .gal figure,[data-theme=dark] .buy,[data-theme=dark] .howbuy li,[data-theme=dark] .card,[data-theme=dark] dialog{background:var(--card);color:var(--ink)}
-[data-theme=dark] .hdr{background:rgba(16,18,21,.92)}
+[data-theme=dark] .hdr{background:#121417}
 [data-theme=dark] .search input,[data-theme=dark] input,[data-theme=dark] select,[data-theme=dark] textarea{color:var(--ink)}
 [data-theme=dark] input,[data-theme=dark] select,[data-theme=dark] textarea{background:#0f1214;border-color:var(--line)}
 [data-theme=dark] .ph{border-color:var(--line)}
@@ -325,3 +325,14 @@ html.theme-anim body,html.theme-anim body *{transition:background-color .4s ease
 [data-theme=dark] .band:not(.dark){background:var(--bg)}
 [data-theme=dark] .gridbg{background-color:var(--bg)}
 [data-theme=dark] .search input{background:transparent}
+/* ночной режим: нижняя панель на телефоне и подвал */
+[data-theme=dark] .mbar{background:rgba(16,18,21,.96);border-top-color:var(--line)}
+[data-theme=dark] footer{background:#08090b;border-top:1px solid var(--line)}
+[data-theme=dark] .mbar{background:rgba(16,18,21,.96);border-top-color:var(--line)}
+[data-theme=dark] footer{background:#08090b;border-top:1px solid var(--line)}
+/* промокод */
+.promo{position:relative;display:block}.promo input{width:100%;text-transform:uppercase;letter-spacing:.06em;padding-right:150px}
+.promo input::placeholder{text-transform:none;letter-spacing:0}
+.promo-st{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:var(--mute);pointer-events:none;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.promo.ok input{border-color:var(--acc)}.promo.ok .promo-st{color:var(--acc-d)}
+.promo.bad .promo-st{color:#e0533a}

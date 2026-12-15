@@ -3,7 +3,10 @@
 const CFG={
  phone:'+996 559 290 011',        // номер для показа
  wa:'996559290011',               // номер для WhatsApp, только цифры
- ga:''                            // ID Google Analytics, например G-ABC123XYZ. Пусто = аналитика выключена
+ ga:'',                           // ID Google Analytics, например G-ABC123XYZ. Пусто = аналитика выключена
+ // Промокоды: 'КОД':'что даёт'. Регистр не важен. Ссылка вида сайт/?promo=КОД сама вставит код в заявку.
+ promos:{
+ }
 };
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 $$('[data-tel]').forEach(a=>{a.href='tel:'+CFG.phone.replace(/\s/g,'');if(!a.dataset.keep)a.textContent=CFG.phone});
@@ -59,13 +62,24 @@ $$('form.order').forEach(f=>{
   if(!f.agree.checked){err.textContent='Нужно согласие на обработку данных';return}
   err.textContent='';
   const cm=f.comment?f.comment.value.trim():'';
-  const msg=`Заявка с сайта TechShop\nИмя: ${name}\nТелефон: ${tel.trim()}\nТовар: ${f.product.value}${cm?'\nКомментарий: '+cm:''}`;
+  const pc=f.promo?f.promo.value.trim().toUpperCase():'',pv=pc&&CFG.promos[pc];
+  const msg=`Заявка с сайта TechShop\nИмя: ${name}\nТелефон: ${tel.trim()}\nТовар: ${f.product.value}${pc?'\nПромокод: '+pc+(pv?' ('+pv+')':''):''}${cm?'\nКомментарий: '+cm:''}`;
   try{sessionStorage.setItem('ts_order',msg)}catch(_){}
   track('generate_lead',{item:f.product.value});
   try{window.open('https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg),'_blank')}catch(_){}
   location.href='thanks.html';
  });
 });
+// промокод: проверка на лету и подстановка из ссылки ?promo=КОД
+{const P={};for(const k in CFG.promos)P[k.toUpperCase()]=CFG.promos[k];CFG.promos=P;
+ let saved='';try{saved=(params.get('promo')||sessionStorage.getItem('ts_promo')||'').toUpperCase()}catch(_){}
+ $$('input[name=promo]').forEach(i=>{const st=i.parentNode.querySelector('.promo-st');
+  const chk=()=>{if(i.value!==i.value.toUpperCase())i.value=i.value.toUpperCase();const v=i.value.trim();
+   try{sessionStorage.setItem('ts_promo',v)}catch(_){}
+   const ok=v&&P[v],known=Object.keys(P).length>0;
+   i.parentNode.classList.toggle('ok',!!ok);i.parentNode.classList.toggle('bad',!!(v&&!ok&&known&&v.length>=3));
+   st.textContent=ok?'✓ '+P[v]:(v&&known&&v.length>=3?'Такого кода нет':'')};
+  if(saved&&!i.value)i.value=saved;i.addEventListener('input',chk);chk()})}
 const again=$('#again');
 if(again){let m='';try{m=sessionStorage.getItem('ts_order')||''}catch(_){}
  again.href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(m||'Здравствуйте! Оставил(а) заявку на сайте TechShop.')}
