@@ -81,3 +81,10 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
  });
 }
 }
+// Ночной режим: кнопка в шапке, выбор запоминается
+(()=>{const h=document.documentElement,b=document.querySelectorAll('[data-theme-toggle]');
+const set=(t,save)=>{h.dataset.theme=t;b.forEach(x=>{x.setAttribute('aria-pressed',t==='dark');x.setAttribute('aria-label',t==='dark'?'Включить дневной режим':'Включить ночной режим');x.title=t==='dark'?'Дневной режим':'Ночной режим'});
+ if(save)try{localStorage.setItem('ts_theme',t)}catch(e){}};
+set(h.dataset.theme==='dark'?'dark':'light');
+b.forEach(x=>x.addEventListener('click',()=>{h.classList.add('theme-anim');set(h.dataset.theme==='dark'?'light':'dark',true);setTimeout(()=>h.classList.remove('theme-anim'),500)}));
+})();
