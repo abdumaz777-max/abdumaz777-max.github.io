@@ -6,6 +6,7 @@ const CFG={
  ga:'',                           // ID Google Analytics, например G-ABC123XYZ. Пусто = аналитика выключена
  // Промокоды: 'КОД':'что даёт'. Регистр не важен. Ссылка вида сайт/?promo=КОД сама вставит код в заявку.
  promos:{
+  'MUSLIM':'скидка 10%'
  }
 };
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
