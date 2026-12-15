@@ -14,7 +14,7 @@ function load(){if(loading)return;loading=true;
  .then(([T,{RoundedBoxGeometry},{RoomEnvironment}])=>build(T,RoundedBoxGeometry,RoomEnvironment)).catch(e=>console.warn('3D мышки не загрузилась',e))}
 
 /* ---------- форма корпуса (1 единица = 10 мм) ---------- */
-const L=12.2,LIFT=.1,N1=3.1,N2=2.5;
+const L=11.4,LIFT=.1,N1=3.3,N2=2.3; // реальные размеры R1: 120,6 × 64 × 37,8 мм
 const ss=t=>t*t*(3-2*t);
 // плавная монотонная кривая через опорные точки (без «ступенек»)
 function curve(K,u){const n=K.length;if(!K.m){const d=[],m=[];for(let i=0;i<n-1;i++)d.push((K[i+1][1]-K[i][1])/(K[i+1][0]-K[i][0]));
@@ -22,9 +22,9 @@ function curve(K,u){const n=K.length;if(!K.m){const d=[],m=[];for(let i=0;i<n-1;
   for(let i=0;i<n-1;i++){if(!d[i]){m[i]=m[i+1]=0;continue}const a=m[i]/d[i],b=m[i+1]/d[i],h=a*a+b*b;if(h>9){const t=3/Math.sqrt(h);m[i]=t*a*d[i];m[i+1]=t*b*d[i]}}K.m=m}
  let i=0;while(i<n-2&&u>K[i+1][0])i++;const [x0,y0]=K[i],[x1,y1]=K[i+1],h=x1-x0,t=Math.min(1,Math.max(0,(u-x0)/h)),t2=t*t,t3=t2*t;
  return (2*t3-3*t2+1)*y0+(t3-2*t2+t)*h*K.m[i]+(-2*t3+3*t2)*y1+(t3-t2)*h*K.m[i+1]}
-const WK=[[0,2.98],[.3,3.0],[.5,2.92],[.72,3.08],[1,3.02]];
-const HK=[[0,2.0],[.15,2.32],[.3,2.72],[.45,3.2],[.6,3.6],[.71,3.7],[.81,3.56],[.91,3.1],[1,2.4]];
-const ef=u=>u<.5?Math.pow(Math.max(0,1-Math.pow(1-2*u,3.6)),1/3.6):Math.pow(Math.max(0,1-Math.pow(2*u-1,2.4)),1/2.4);
+const WK=[[0,2.8],[.25,2.92],[.48,2.96],[.68,3.3],[.84,3.36],[1,3.18]];
+const HK=[[0,2.05],[.15,2.4],[.3,2.85],[.45,3.38],[.6,3.7],[.7,3.78],[.8,3.66],[.9,3.25],[1,2.55]];
+const ef=u=>u<.5?Math.pow(Math.max(0,1-Math.pow(1-2*u,3.9)),1/3.9):Math.pow(Math.max(0,1-Math.pow(2*u-1,2.7)),1/2.7);
 const A=u=>curve(WK,u)*ef(u);
 const Hh=u=>curve(HK,u)*Math.pow(ef(u),.42);
 const Z=u=>-L/2+L*u;
@@ -86,6 +86,7 @@ function build(THREE,RBox,Room){
   m.add(new THREE.Mesh(new THREE.TubeGeometry(c,Math.max(8,pts.length*2),rad,6),M.seam))};
  const W0=.135,W1=.335; // прорезь под колесо
  {const a=[];for(let i=0;i<=40;i++){const v=VS+(1-2*VS)*i/40;a.push([UE(v),v])}seam(a)}
+ {const a=[];for(let i=0;i<=40;i++){const v=VS+(1-2*VS)*i/40;a.push([.012,v])}seam(a,.018)} // передний край кнопок
  for(const v of [VS,1-VS]){const a=[];for(let i=0;i<=40;i++)a.push([.004+(UE(v)-.004)*i/40,v]);seam(a)}
  {const a=[];for(let i=0;i<=8;i++)a.push([.003+(W0-.003)*i/8,.5]);seam(a,.024);const b=[];for(let i=0;i<=8;i++)b.push([W1+(UE(.5)-W1)*i/8,.5]);seam(b,.024)}
  // нижний шов по периметру
