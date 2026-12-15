@@ -342,3 +342,15 @@ html.theme-anim body,html.theme-anim body *{transition:background-color .4s ease
 .card .pr b{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 0}.card .pr .pcut{display:none}
 .price .pcut{font-size:14px;padding:4px 9px}
 .sum{margin:0;font-weight:600}.sum b{font:700 20px 'Unbounded',sans-serif;color:var(--ink)}.sum s{color:var(--mute);margin-right:4px}.sum span{background:var(--acc);color:#fff;font-size:12px;padding:3px 7px;border-radius:7px;margin-left:6px;vertical-align:middle}
+/* 3D-вращение после сборки */
+.spin3d{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s;z-index:2}
+.spin3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.spin3d.grab canvas{cursor:grabbing}
+.stage.spin-on .spin3d{opacity:1;visibility:visible}
+.stage>canvas{transition:opacity .6s ease}
+.stage.spin-on>canvas{opacity:0}
+.spin-hint{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);z-index:3;pointer-events:none;font:600 13px 'Manrope',sans-serif;color:#eef1f2;background:rgba(14,16,18,.55);border:1px solid rgba(255,255,255,.14);padding:8px 14px;border-radius:999px;white-space:nowrap;transition:opacity .4s;animation:hintnudge 2.4s ease-in-out infinite}
+.show.light .spin-hint{color:var(--ink);background:rgba(255,255,255,.75);border-color:rgba(0,0,0,.08)}
+[data-theme=dark] .show.light .spin-hint{color:#eef1f2;background:rgba(14,16,18,.55);border-color:rgba(255,255,255,.14)}
+.spin3d.used .spin-hint,.mspin.used .spin-hint{opacity:0}
+@keyframes hintnudge{0%,100%{transform:translateX(-50%)}50%{transform:translateX(calc(-50% + 6px))}}
