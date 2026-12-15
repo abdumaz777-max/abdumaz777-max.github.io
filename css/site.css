@@ -326,9 +326,9 @@ html.theme-anim body,html.theme-anim body *{transition:background-color .4s ease
 [data-theme=dark] .gridbg{background-color:var(--bg)}
 [data-theme=dark] .search input{background:transparent}
 /* ночной режим: нижняя панель на телефоне и подвал */
-[data-theme=dark] .mbar{background:rgba(16,18,21,.96);border-top-color:var(--line)}
+[data-theme=dark] .mbar{background:#121417;border-top-color:var(--line)}
 [data-theme=dark] footer{background:#08090b;border-top:1px solid var(--line)}
-[data-theme=dark] .mbar{background:rgba(16,18,21,.96);border-top-color:var(--line)}
+[data-theme=dark] .mbar{background:#121417;border-top-color:var(--line)}
 [data-theme=dark] footer{background:#08090b;border-top:1px solid var(--line)}
 /* промокод */
 .promo{position:relative;display:block}.promo input{width:100%;text-transform:uppercase;letter-spacing:.06em;padding-right:150px}
