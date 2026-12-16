@@ -146,7 +146,7 @@ combo(sc){
   A(p,[{transform:'translateY(170px)'},{transform:'translateY(-10px)',offset:.7},{transform:'none'}],{delay:2150+i*120,duration:520,easing:'ease-out'})});
  [['garlic',255,700],['bbq',430,712],['cheese',605,700]].forEach(([n,x,y],k)=>{const p=at(sc,x,y);pimg(p,n,180,0);
   A(p,[{transform:'scale(0) translateY(40px)',opacity:0},{transform:'scale(1.12)',opacity:1,offset:.6},{transform:'none',opacity:1}],{delay:2500+k*130,duration:480,easing:'ease-out'})});
- const st=at(sc,mobile()?790:820,mobile()?200:220);st.innerHTML='<div class="c" style="width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ff8a2a,#ff5a0a 60%,#d9430b);display:grid;place-items:center;text-align:center;box-shadow:0 14px 40px rgba(255,90,10,.5),inset 0 0 0 5px rgba(255,255,255,.85),inset 0 0 0 9px #ff5a0a,inset 0 0 0 11px rgba(255,255,255,.5);font:800 34px Unbounded,Arial;color:#fff;line-height:1.05">1 300<br><span style="font-size:18px;font-weight:700">сом</span></div>';
+ const st=at(sc,mobile()?790:820,mobile()?200:220);st.innerHTML='<div class="c" style="width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ff8a2a,#ff5a0a 60%,#d9430b);display:grid;place-items:center;text-align:center;box-shadow:0 14px 40px rgba(255,90,10,.5),inset 0 0 0 5px rgba(255,255,255,.85),inset 0 0 0 9px #ff5a0a,inset 0 0 0 11px rgba(255,255,255,.5);font:400 34px Dela Gothic One,Unbounded,Arial;color:#fff;line-height:1.05">1 300<br><span style="font-size:18px;font-weight:700">сом</span></div>';
  A(st,[{transform:'scale(2.4) rotate(-40deg)',opacity:0},{transform:'scale(.92) rotate(-10deg)',opacity:1,offset:.7},{transform:'scale(1) rotate(-12deg)',opacity:1}],{delay:2850,duration:480,easing:'ease-in'});
  steam(sc,[360,440,520],230,2300);
 },
@@ -156,7 +156,7 @@ clock(sc){
  const s=svg(sc,'0 0 1000 800',`<defs><linearGradient id="rg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff5a0a"/></linearGradient><radialGradient id="cg"><stop offset="0" stop-color="#ff5a0a" stop-opacity=".25"/><stop offset="1" stop-color="#ff5a0a" stop-opacity="0"/></radialGradient></defs>
  <circle cx="500" cy="400" r="${R+90}" fill="url(#cg)"/><circle cx="500" cy="400" r="${R}" fill="none" stroke="rgba(255,243,228,.08)" stroke-width="28"/>${ticks}
  <circle class="pr" cx="500" cy="400" r="${R}" fill="none" stroke="url(#rg)" stroke-width="28" stroke-linecap="round" transform="rotate(-90 500 400)" stroke-dasharray="${C}" stroke-dashoffset="${C}"/>
- <text class="big" x="500" y="425" text-anchor="middle" font-family="Unbounded,Arial" font-weight="800" font-size="150" fill="#fff3e4">0</text>
+ <text class="big" x="500" y="425" text-anchor="middle" font-family="Dela Gothic One,Unbounded,Arial" font-weight="400" font-size="150" fill="#fff3e4">0</text>
  <text x="500" y="490" text-anchor="middle" font-family="Manrope,Arial" font-weight="700" font-size="34" fill="#c4a58c">часа</text>
  <text x="500" y="300" text-anchor="middle" font-family="Manrope,Arial" font-weight="700" font-size="26" letter-spacing="4" fill="#ff7a1f">ОТ</text>`);
  const pr=$('.pr',s),big=$('.big',s);
