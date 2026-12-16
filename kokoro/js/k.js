@@ -282,19 +282,21 @@ function lineItem(){return `<div class="ci"><div class="th"><img src="${S}bucket
 function render(){
  if(view==='cart'){head.textContent='Корзина';
   body.innerHTML=qty?lineItem():`<div class="empty"><img src="${S}bucketfront.webp" alt=""><b>Корзина пока пустая</b><p>Добавьте комбо Kokoro: 25 крылышек, картошка и три соуса.</p>${prev()?`<button class="btn ghost again" type="button" data-again>Повторить прошлый заказ · ${prev()} шт.</button>`:''}</div>`;
-  foot.innerHTML=qty?`<div class="sum"><span>Итого</span><b>${som(qty*PROD.price)}</b></div><div class="dl">${CLOCK}<span>Доставка <b>от 1,5 часа</b>. Жарим под ваш заказ.</span></div><button class="btn" type="button" data-go="form">Оформить заказ</button>`
+  foot.innerHTML=qty?`<div class="sum"><span>Итого</span><b>${som(qty*PROD.price)}</b></div>${hoursNote()}<div class="dl">${CLOCK}<span>Доставка по Бишкеку <b>от 1,5 часа</b>, ежедневно 12:00–00:00. Жарим под ваш заказ.</span></div><button class="btn" type="button" data-go="form">Оформить заказ</button>`
    :`<button class="btn" type="button" data-addc>Добавить комбо · 1 300 сом</button>`}
  else if(view==='form'){head.textContent='Оформление';
   const d=ls.get('kk_info',{});
   body.innerHTML=`${lineItem()}<form class="f" novalidate style="margin-top:18px">
   <label>Имя<input name="name" autocomplete="name" required value="${esc(d.name||'')}"></label>
   <label>Телефон<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+996" required value="${esc(d.tel||'')}"></label>
-  <label>Адрес доставки<input name="addr" autocomplete="street-address" placeholder="Улица, дом" required value="${esc(d.addr||'')}"></label>
-  <div class="two"><label>Квартира, подъезд<input name="flat" value="${esc(d.flat||'')}"></label><label>Этаж<input name="floor" inputmode="numeric" value="${esc(d.floor||'')}"></label></div>
+  <div><span class="flbl">Получение</span><div class="pay how"><label><input type="radio" name="how" value="d" checked>Доставка по Бишкеку</label><label><input type="radio" name="how" value="p">Самовывоз</label></div></div>
+  <div class="pick-f" hidden><span class="flbl">Откуда заберёте</span><div class="pay"><label><input type="radio" name="spot" value="Турусбекова, ул. Турусбекова, 100/2" checked>Турусбекова, 100/2</label><label><input type="radio" name="spot" value="Кок-Жар, ул. Кок-Жайык, 120а">Кок-Жайык, 120а</label></div></div>
+  <div class="addr-f"><label>Адрес доставки (только Бишкек)<input name="addr" autocomplete="street-address" placeholder="Улица, дом" required value="${esc(d.addr||'')}"></label>
+  <div class="two"><label>Квартира, подъезд<input name="flat" value="${esc(d.flat||'')}"></label><label>Этаж<input name="floor" inputmode="numeric" value="${esc(d.floor||'')}"></label></div></div>
   <label>Комментарий<textarea name="note" placeholder="Например: позвонить за 10 минут"></textarea></label>
-  <div><span style="display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px">Оплата</span><div class="pay"><label><input type="radio" name="pay" value="Наличными курьеру" checked>Наличными курьеру</label><label><input type="radio" name="pay" value="QR / перевод MBANK">QR или MBANK</label></div></div>
+  <div><span style="display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px">Оплата</span><div class="pay"><label><input type="radio" name="pay" value="Наличными" checked>Наличными при получении</label><label><input type="radio" name="pay" value="QR / перевод MBANK">QR или MBANK</label></div></div>
   <div class="qrpay" hidden>${qrBlock()}</div>
-  <label class="agree"><input type="checkbox" name="agree" checked><span>Согласен(на) с <a href="privacy.html" target="_blank">политикой конфиденциальности</a></span></label><div class="dl">${CLOCK}<span>Доставим <b>от 1,5 часа</b> после подтверждения. Мы перезвоним.</span></div></form>`;
+  <label class="agree"><input type="checkbox" name="agree" checked><span>Согласен(на) с <a href="privacy.html" target="_blank">политикой конфиденциальности</a></span></label>${hoursNote()}<div class="dl">${CLOCK}<span>Доставим по Бишкеку <b>от 1,5 часа</b> после подтверждения. Мы перезвоним.</span></div></form>`;
   foot.innerHTML=`<div class="sum"><span>К оплате</span><b>${som(qty*PROD.price)}</b></div><div class="err" role="alert"></div><button class="btn" type="button" data-send>Подтвердить заказ</button>`;body.insertAdjacentHTML('afterbegin','<button type="button" data-go="cart" style="color:var(--muted);font-size:14px;margin-bottom:12px">← Назад в корзину</button>')}
  else{head.textContent='Заказ принят';const o=ls.get('kk_last',{});
   body.innerHTML=`<div class="ok"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><h3>Спасибо, ${esc(o.name||'')}!</h3>${(o.pay||'').startsWith('QR')?`${rcpt?`<img class="rc-ok" src="${rcptURL}" alt="Ваш чек">`:''}<p>${navigator.canShare&&rcpt?`Последний шаг: в открывшемся окне выберите <b>WhatsApp</b> и чат <b>Kokoro Chicken (${CFG.pay.tel})</b>. Чек и заказ уйдут вместе. Окно не открылось? Нажмите «Отправить чек и заказ».`:`Последний шаг: в WhatsApp отправьте заказ и <b>прикрепите этот чек</b> (скрепка, затем фото).`} Как только увидим оплату, начнём жарить. Доставим <b>от 1,5 часа</b>.</p>`:`<p>Мы позвоним на ${esc(o.tel||'')}, чтобы подтвердить заказ. Доставим <b>от 1,5 часа</b>.</p>`}<span class="num">Заказ № ${esc(o.num||'')}</span></div>`;
@@ -302,6 +304,8 @@ function render(){
   foot.innerHTML=`${qrOk?`<button class="btn" type="button" data-share>Отправить чек и заказ</button>`:''}${CFG.wa?`<a class="btn${qrOk?' ghost':''}" href="${waLink(o)}" target="_blank" rel="noopener">${qrOk?'Открыть чат в WhatsApp':'Отправить заказ в WhatsApp'}</a>`:''}<button class="btn ghost" type="button" data-close>Готово</button>`}
  badge()}
 function prev(){const o=ls.get('kk_last',null);return o&&o.qty?Math.min(PROD.max,+o.qty||0):0}
+function openNow(){try{const h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hourCycle:'h23',timeZone:'Asia/Bishkek'}).format(new Date());return h>=12}catch(_){return true}}
+function hoursNote(){return openNow()?'':`<div class="dl closed">${CLOCK}<span>Сейчас мы закрыты. Работаем <b>с 12:00 до 00:00</b>: заказ примем к открытию.</span></div>`}
 function qrBlock(){return `<img src="${CFG.pay.qr}" alt="QR-код для оплаты через MBANK или ELQR" width="280"><p>1. Отсканируйте QR в любом банковском приложении Кыргызстана и переведите <b>${som(qty*PROD.price)}</b>.<br>Получатель: <b>${CFG.pay.name}</b>, MBANK <b style="white-space:nowrap">${CFG.pay.tel}</b>.<br>2. Сделайте скриншот чека в MBANK и прикрепите его ниже.<br>3. Нажмите «Я оплатил»: заказ и чек уйдут нам в WhatsApp.</p>
  <label class="rcpt${rcpt?' has':''}"><input type="file" name="rcpt" accept="image/*"><span class="rc-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5 12.6 20a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"/></svg><span>${rcpt?'Чек прикреплён · заменить':'Прикрепить чек из MBANK'}</span></span><img class="rc-p" alt="Чек об оплате" ${rcpt?`src="${rcptURL}"`:'hidden'}></label>`}
 function warn(h,t){let w=$('.warn',cart);if(!w){w=el('div','warn',$('.cart-panel',cart));w.setAttribute('role','alertdialog');w.setAttribute('aria-modal','true')}
@@ -311,13 +315,13 @@ function shareRcpt(o){if(!rcpt||!navigator.canShare)return false;const f=new Fil
  if(!navigator.canShare({files:[f]}))return false;navigator.share({files:[f],text:o.text}).catch(()=>{});return true}
 function waLink(o){return 'https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(o.text||'')}
 function send(){const f=$('.f',body),err=$('.err',foot);let bad=null;
- $$('input[required]',f).forEach(i=>{const v=i.value.trim(),ok=i.name==='tel'?v.replace(/\D/g,'').length>=9:v.length>=2;i.classList.toggle('bad',!ok);if(!ok&&!bad)bad=i});
- if(bad){err.textContent=bad.name==='tel'?'Укажите номер телефона полностью':'Заполните имя и адрес';bad.focus();return}
+ $$('input[required]',f).filter(i=>!i.closest('[hidden]')).forEach(i=>{const v=i.value.trim(),ok=i.name==='tel'?v.replace(/\D/g,'').length>=9:v.length>=2;i.classList.toggle('bad',!ok);if(!ok&&!bad)bad=i});
+ if(bad){err.textContent=bad.name==='tel'?'Укажите номер телефона полностью':bad.name==='addr'?'Укажите адрес в Бишкеке':'Укажите имя';bad.focus();return}
  if(!f.agree.checked){err.textContent='Нужно согласие с политикой конфиденциальности';return}
  if(f.pay.value.startsWith('QR')&&!rcpt){err.textContent='Прикрепите чек об оплате';const r=$('.rcpt',f);r&&(r.classList.add('bad'),r.scrollIntoView({block:'center',behavior:'smooth'}));warn('Без чека заказ не отправить','Прикрепите чек об оплате: <b>скриншот из MBANK</b> или <b>фото настоящего чека</b>. Без чека мы не сможем проверить оплату.');return}
  const v=Object.fromEntries(new FormData(f));ls.set('kk_info',{name:v.name,tel:v.tel,addr:v.addr,flat:v.flat,floor:v.floor});
  const num='K-'+String(Date.now()).slice(-5);const qrPay=(v.pay||'').startsWith('QR');
- const text=`Заказ ${num} с сайта Kokoro Chicken\n${PROD.name} × ${qty} = ${som(qty*PROD.price)}\n(${PROD.desc})\n\nИмя: ${v.name}\nТелефон: ${v.tel}\nАдрес: ${v.addr}${v.flat?', кв./подъезд '+v.flat:''}${v.floor?', этаж '+v.floor:''}\nОплата: ${qrPay?`QR MBANK. Оплатил(а) ${som(qty*PROD.price)}, чек из MBANK прикладываю`:'наличными курьеру'}${v.note?'\nКомментарий: '+v.note:''}`;
+ const text=`Заказ ${num} с сайта Kokoro Chicken\n${PROD.name} × ${qty} = ${som(qty*PROD.price)}\n(${PROD.desc})\n\nИмя: ${v.name}\nТелефон: ${v.tel}\n${v.how==='p'?`Самовывоз: ${v.spot}`:`Доставка по Бишкеку: ${v.addr}${v.flat?', кв./подъезд '+v.flat:''}${v.floor?', этаж '+v.floor:''}`}\nОплата: ${qrPay?`QR MBANK. Оплатил(а) ${som(qty*PROD.price)}, чек из MBANK прикладываю`:'наличными при получении'}${v.note?'\nКомментарий: '+v.note:''}`;
  const o={num,qty,name:v.name,tel:v.tel,text,total:qty*PROD.price,pay:v.pay,at:new Date().toISOString()};
  ls.set('kk_last',Object.assign({},o,{shared:undefined}));const all=ls.get('kk_orders',[]);all.push(o);ls.set('kk_orders',all.slice(-20));
  track('purchase',{transaction_id:num,value:o.total,currency:'KGS'});
@@ -337,6 +341,7 @@ cart.addEventListener('change',e=>{if(e.target.name==='rcpt'){const fl=e.target.
   if(!fl)return;if(!/^image\//.test(fl.type)||fl.size>15e6){e.target.value='';warn(fl.size>15e6?'Файл слишком большой':'Это не фото чека',fl.size>15e6?'Выберите картинку до 15 МБ: скриншот из MBANK или фото чека.':'Можно прикрепить только картинку: <b>скриншот из MBANK</b> или <b>фото настоящего чека</b>.');return}
   rcptURL&&URL.revokeObjectURL(rcptURL);rcpt=fl;rcptURL=URL.createObjectURL(fl);const im=$('.rc-p',l);im.src=rcptURL;im.hidden=false;
   l.classList.add('has');l.classList.remove('bad');$('.rc-b span',l).textContent='Чек прикреплён · заменить';err&&(err.textContent='');return}
+ if(e.target.name==='how'){const p=e.target.value==='p';$('.pick-f',cart).hidden=!p;$('.addr-f',cart).hidden=p;return}
  if(e.target.name==='pay'){const qr=e.target.value.startsWith('QR'),q=$('.qrpay',cart),b=$('[data-send]',cart);if(q)q.hidden=!qr;if(b)b.textContent=qr?'Я оплатил, отправить заказ':'Подтвердить заказ'}});
 $$('[data-cart]').forEach(b=>b.addEventListener('click',()=>openCart('cart')));
 $$('[data-checkout],[data-mbar]').forEach(b=>b.addEventListener('click',()=>{if(!qty)add(1,false);openCart(b.matches('[data-mbar]')&&qty>1?'cart':'form')}));
