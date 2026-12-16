@@ -2,7 +2,7 @@
 (()=>{
 'use strict';
 /* Настройки: номер WhatsApp для заказов (только цифры, например 996555123456) и ID Google Analytics (G-XXXX). */
-const CFG={wa:'996559290011',ga:'',pay:{name:'Алмазбек Т',tel:'+996 559 290 011',qr:'img/qr-mbank.png'}};
+const CFG={wa:'',ga:'',pay:{name:'Алмазбек Т',tel:'+996 559 290 011',qr:'img/qr-mbank.png'}};
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
