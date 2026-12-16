@@ -287,18 +287,18 @@ function render(){
   <label class="agree"><input type="checkbox" name="agree" checked><span>Согласен(на) с <a href="privacy.html" target="_blank">политикой конфиденциальности</a></span></label><div class="dl">${CLOCK}<span>Доставим <b>от 1,5 часа</b> после подтверждения. Мы перезвоним.</span></div></form>`;
   foot.innerHTML=`<div class="sum"><span>К оплате</span><b>${som(qty*PROD.price)}</b></div><div class="err" role="alert"></div><button class="btn" type="button" data-send>Подтвердить заказ</button>`;body.insertAdjacentHTML('afterbegin','<button type="button" data-go="cart" style="color:var(--muted);font-size:14px;margin-bottom:12px">← Назад в корзину</button>')}
  else{head.textContent='Заказ принят';const o=ls.get('kk_last',{});
-  body.innerHTML=`<div class="ok"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><h3>Спасибо, ${esc(o.name||'')}!</h3><p>Мы позвоним на ${esc(o.tel||'')}, чтобы подтвердить заказ. Доставим <b>от 1,5 часа</b>.</p><span class="num">Заказ № ${esc(o.num||'')}</span>${(o.pay||'').startsWith('QR')?`<div class="qrpay" style="margin-top:20px"><img src="${CFG.pay.qr}" alt="QR-код для оплаты" width="240"><p>Оплата по QR: <b>${som(o.total||0)}</b>, получатель ${CFG.pay.name}, MBANK ${CFG.pay.tel}</p></div>`:''}</div>`;
+  body.innerHTML=`<div class="ok"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><h3>Спасибо, ${esc(o.name||'')}!</h3>${(o.pay||'').startsWith('QR')?`<p>Последний шаг: нажмите «Отправить заказ в WhatsApp» и <b>приложите скриншот чека</b>. Как только увидим оплату, начнём жарить. Доставим <b>от 1,5 часа</b>.</p>`:`<p>Мы позвоним на ${esc(o.tel||'')}, чтобы подтвердить заказ. Доставим <b>от 1,5 часа</b>.</p>`}<span class="num">Заказ № ${esc(o.num||'')}</span></div>`;
   foot.innerHTML=`${CFG.wa?`<a class="btn" href="${waLink(o)}" target="_blank" rel="noopener">Отправить заказ в WhatsApp</a>`:''}<button class="btn ghost" type="button" data-close>Готово</button>`}
  badge()}
-function qrBlock(){return `<img src="${CFG.pay.qr}" alt="QR-код для оплаты через MBANK или ELQR" width="280"><p>Отсканируйте QR в любом банковском приложении Кыргызстана и переведите <b>${som(qty*PROD.price)}</b>.<br>Получатель: <b>${CFG.pay.name}</b>, MBANK <b style="white-space:nowrap">${CFG.pay.tel}</b>. Можно оплатить сразу или после нашего звонка.</p>`}
+function qrBlock(){return `<img src="${CFG.pay.qr}" alt="QR-код для оплаты через MBANK или ELQR" width="280"><p>1. Отсканируйте QR в любом банковском приложении Кыргызстана и переведите <b>${som(qty*PROD.price)}</b>.<br>Получатель: <b>${CFG.pay.name}</b>, MBANK <b style="white-space:nowrap">${CFG.pay.tel}</b>.<br>2. Сделайте скриншот чека.<br>3. Нажмите «Я оплатил» и отправьте заказ со скрином в WhatsApp.</p>`}
 function waLink(o){return 'https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(o.text||'')}
 function send(){const f=$('.f',body),err=$('.err',foot);let bad=null;
  $$('input[required]',f).forEach(i=>{const v=i.value.trim(),ok=i.name==='tel'?v.replace(/\D/g,'').length>=9:v.length>=2;i.classList.toggle('bad',!ok);if(!ok&&!bad)bad=i});
  if(bad){err.textContent=bad.name==='tel'?'Укажите номер телефона полностью':'Заполните имя и адрес';bad.focus();return}
  if(!f.agree.checked){err.textContent='Нужно согласие с политикой конфиденциальности';return}
  const v=Object.fromEntries(new FormData(f));ls.set('kk_info',{name:v.name,tel:v.tel,addr:v.addr,flat:v.flat,floor:v.floor});
- const num='K-'+String(Date.now()).slice(-5);
- const text=`Заказ ${num} с сайта Kokoro Chicken\n${PROD.name} × ${qty} = ${som(qty*PROD.price)}\n(${PROD.desc})\n\nИмя: ${v.name}\nТелефон: ${v.tel}\nАдрес: ${v.addr}${v.flat?', кв./подъезд '+v.flat:''}${v.floor?', этаж '+v.floor:''}\nОплата: ${v.pay}${v.note?'\nКомментарий: '+v.note:''}`;
+ const num='K-'+String(Date.now()).slice(-5);const qrPay=(v.pay||'').startsWith('QR');
+ const text=`Заказ ${num} с сайта Kokoro Chicken\n${PROD.name} × ${qty} = ${som(qty*PROD.price)}\n(${PROD.desc})\n\nИмя: ${v.name}\nТелефон: ${v.tel}\nАдрес: ${v.addr}${v.flat?', кв./подъезд '+v.flat:''}${v.floor?', этаж '+v.floor:''}\nОплата: ${qrPay?`QR MBANK. Оплатил(а) ${som(qty*PROD.price)}, скрин чека прикладываю ниже`:'наличными курьеру'}${v.note?'\nКомментарий: '+v.note:''}`;
  const o={num,name:v.name,tel:v.tel,text,total:qty*PROD.price,pay:v.pay,at:new Date().toISOString()};
  ls.set('kk_last',o);const all=ls.get('kk_orders',[]);all.push(o);ls.set('kk_orders',all.slice(-20));
  track('purchase',{transaction_id:num,value:o.total,currency:'KGS'});
@@ -310,7 +310,7 @@ cart.addEventListener('click',e=>{const t=e.target.closest('button,[data-close]'
  if(t.dataset.go){view=t.dataset.go;render();return}
  if(t.matches('[data-addc]')){add(1,false);render();return}
  if(t.matches('[data-send]'))send()});
-cart.addEventListener('change',e=>{if(e.target.name==='pay'){const q=$('.qrpay',cart);if(q)q.hidden=!e.target.value.startsWith('QR')}});
+cart.addEventListener('change',e=>{if(e.target.name==='pay'){const qr=e.target.value.startsWith('QR'),q=$('.qrpay',cart),b=$('[data-send]',cart);if(q)q.hidden=!qr;if(b)b.textContent=qr?'Я оплатил, отправить заказ':'Подтвердить заказ'}});
 $$('[data-cart]').forEach(b=>b.addEventListener('click',()=>openCart('cart')));
 $$('[data-checkout]').forEach(b=>b.addEventListener('click',()=>{if(!qty)add(1,false);openCart('form')}));
 $$('[data-add]').forEach(b=>b.addEventListener('click',()=>{if(!qty)add(1,false);openCart('cart')}));
