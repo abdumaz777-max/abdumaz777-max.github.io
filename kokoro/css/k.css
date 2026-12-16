@@ -178,6 +178,18 @@ img{display:block;max-width:none}
 .qrpay img{width:min(240px,70%);height:auto;border-radius:14px}
 .qrpay p{font-size:13.5px;line-height:1.5;color:var(--muted)}
 .qrpay b{color:var(--cream)}
+.rcpt{display:grid;justify-items:center;gap:10px;width:100%;cursor:pointer}
+.rcpt input{position:absolute;width:1px;height:1px;opacity:0}
+.rc-b{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;border-radius:12px;border:1.5px dashed rgba(255,138,61,.7);color:var(--or2);font-weight:700;font-size:15px}
+.rc-b svg{width:20px;height:20px;flex:none}
+.rcpt.has .rc-b{border-style:solid;border-color:rgba(60,170,100,.7);color:#9be3b4}
+.rcpt.bad .rc-b{border-color:#ff5a4a;color:#ff8a7a;animation:shake .4s}
+.rcpt:focus-within .rc-b{outline:2px solid var(--or);outline-offset:2px}
+.rc-p{max-width:140px;max-height:220px;border-radius:10px;border:1px solid rgba(255,243,228,.2)}
+.qrpay .rc-p{width:auto}
+.rc-p[hidden]{display:none}
+.rc-ok{display:block;margin:6px auto 12px;max-width:120px;max-height:180px;border-radius:10px;border:1px solid rgba(255,243,228,.2)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .agree{display:flex!important;grid-template-columns:none;align-items:flex-start;gap:10px!important;font-weight:500!important;line-height:1.4}
 .agree input{width:18px;height:18px;margin-top:1px;accent-color:var(--or);flex:none}
 .err{color:#ff8b7a;font-size:14px;min-height:0}
