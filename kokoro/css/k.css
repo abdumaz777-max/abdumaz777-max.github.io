@@ -34,7 +34,7 @@ img{display:block;max-width:none}
 
 /* ---------- секции ---------- */
 .track{position:fixed;inset:0;will-change:transform;transition:transform .8s var(--ease)}
-.sec{position:absolute;left:0;width:100%;height:100vh;height:100lvh;overflow:hidden;background:var(--bg)}
+.sec{position:absolute;left:0;width:100%;height:100vh;height:100lvh;overflow:hidden;overflow:clip;background:var(--bg)}
 .sec::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(55% 70% at 72% 58%,rgba(255,90,10,.20),transparent 70%),radial-gradient(40% 50% at 10% 100%,rgba(255,122,31,.07),transparent 70%)}
 .sec::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(20,10,5,.8) 0%,rgba(20,10,5,0) 24%)}
 .stage{position:absolute;z-index:1;right:0;top:calc(120*var(--u));bottom:0;width:64%}
@@ -245,6 +245,24 @@ img{display:block;max-width:none}
  .sec.s5 .stage{height:40%}
  .vsec::after{background:linear-gradient(180deg,rgba(20,10,5,.8) 0%,rgba(20,10,5,0) 24%)}
  .media{top:auto;height:48%;width:100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26%);mask-image:linear-gradient(180deg,transparent 0,#000 26%)}
+}
+/* быстрый заказ на телефоне */
+.mbar{display:none}
+.btn.wa svg{width:20px;height:20px;margin-right:8px;flex:none}
+.list li.crew i svg{width:60%;height:60%}
+.fly{position:fixed;z-index:90;left:0;top:0;width:64px;height:64px;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
+.fly img{width:100%;height:100%;object-fit:contain}
+.burst{position:fixed;z-index:95;left:0;top:0;width:10px;height:10px;border-radius:3px;pointer-events:none}
+.empty .again{margin-top:18px;width:100%}
+@media (max-width:820px),(max-aspect-ratio:3/4){
+ .mbar{position:fixed;z-index:40;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-radius:18px;background:rgba(36,18,8,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,243,228,.14);box-shadow:0 14px 40px rgba(0,0,0,.45);transition:transform .45s var(--ease),opacity .3s}
+ .mbar b{display:block;font-family:var(--disp);font-weight:400;font-size:15px;letter-spacing:.01em}
+ .mbar span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+ .mbar .btn{height:44px;padding:0 20px;font-size:15px}
+ .mbar.off{transform:translateY(150%);opacity:0;pointer-events:none}
+ body.bar .chev{bottom:calc(82px + env(safe-area-inset-bottom))}
+ body.bar .replay{bottom:calc(88px + env(safe-area-inset-bottom))}
+ body.bar .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:reduce){
  .track,.tabs .line,#intro{transition:none}

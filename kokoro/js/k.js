@@ -201,7 +201,7 @@ function place(){track_.style.transform=`translateY(${-idx*innerHeight}px)`;secs
 function goTo(i){i=Math.max(0,Math.min(secs.length-1,i));if(i===idx||busy)return;idx=i;last=performance.now();
  tabs.forEach((t,k)=>{t.classList.toggle('on',k===i);t.setAttribute('aria-current',k===i?'true':'false')});moveLine();
  secs.forEach((s,k)=>{s.inert=k!==i;s.setAttribute('aria-hidden',k!==i)});
- track_.style.transform=`translateY(${-i*innerHeight}px)`;
+ track_.style.transform=`translateY(${-i*innerHeight}px)`;bar();
  {const nv=$('video',secs[i]);nv&&nv.preload!=='auto'&&(nv.preload='auto')}
  if(RM){build(i);return}busy=true;setTimeout(()=>{busy=false;build(i)},800)}
 function step(d){if(cartOpen()||introOn())return;const n=idx+d;if(n<0||n>=secs.length)return;const now=performance.now(),wait=1100-(now-last);
@@ -236,7 +236,7 @@ addEventListener('resize',()=>{track_.style.transition='none';place();fit();move
 /* ---------- заставка ---------- */
 const intro=$('#intro');let introDone=!intro;
 function introOn(){return !introDone}
-function endIntro(){if(introDone)return;introDone=true;intro.classList.add('out');setTimeout(()=>{intro.remove()},950);setTimeout(()=>build(0),RM?0:350)}
+function endIntro(){if(introDone)return;introDone=true;intro.classList.add('out');bar();setTimeout(()=>{intro.remove()},950);setTimeout(()=>build(0),RM?0:350)}
 if(intro){const sc=$('.i-sc',intro);bag=[];
  el('div','shadow',sc).style.cssText='left:270px;top:640px;width:460px;height:90px;opacity:.5';
  const g=el('div','',sc);Object.assign(g.style,{position:'absolute',inset:'0'});const bx=500-180,by=250;
@@ -257,12 +257,16 @@ const cart=$('.cart'),body=$('.c-body',cart),foot=$('.c-foot',cart),head=$('#c-h
 const CLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 function cartOpen(){return cart.classList.contains('on')}
 function save(){ls.set('kk_cart',qty);badge()}
-function badge(){$$('.cartbtn .cnt').forEach(c=>{c.hidden=!qty;c.textContent=qty});$('.cartbtn').setAttribute('aria-label',qty?`Корзина, комбо: ${qty}`:'Корзина')}
-function openCart(v){tEl&&tEl.classList.remove('on');view=v||'cart';if(view==='form'&&!qty)view='cart';render();lastFocus=document.activeElement;cart.inert=false;cart.setAttribute('aria-hidden','false');cart.classList.add('on');setTimeout(()=>{const f=$('input,button.x',cart);f&&f.focus()},60);
+function badge(){bar();$$('.cartbtn .cnt').forEach(c=>{c.hidden=!qty;c.textContent=qty});$('.cartbtn').setAttribute('aria-label',qty?`Корзина, комбо: ${qty}`:'Корзина')}
+function openCart(v){tEl&&tEl.classList.remove('on');setTimeout(bar,0);view=v||'cart';if(view==='form'&&!qty)view='cart';render();lastFocus=document.activeElement;cart.inert=false;cart.setAttribute('aria-hidden','false');cart.classList.add('on');setTimeout(()=>{const f=$('input,button.x',cart);f&&f.focus()},60);
  if(view==='form')track('begin_checkout',{value:qty*PROD.price,currency:'KGS'})}
-function closeCart(){cart.classList.remove('on');cart.setAttribute('aria-hidden','true');cart.inert=true;if(view==='ok')view='cart';lastFocus&&lastFocus.focus&&lastFocus.focus()}
-function add(n,open){qty=Math.min(PROD.max,qty+n);save();track('add_to_cart',{item_id:'combo',quantity:n});
- $('.cartbtn').classList.remove('bump');void $('.cartbtn').offsetWidth;$('.cartbtn').classList.add('bump');
+function closeCart(){cart.classList.remove('on');cart.setAttribute('aria-hidden','true');cart.inert=true;if(view==='ok')view='cart';bar();lastFocus&&lastFocus.focus&&lastFocus.focus()}
+function fly(from){const cb=$('.cartbtn');if(RM||!from||!from.getBoundingClientRect)return 0;const a=from.getBoundingClientRect(),b=cb.getBoundingClientRect();if(!a.width)return 0;
+ const f=el('div','fly',document.body);f.innerHTML=`<img src="${S}bucketfront.webp" alt="">`;
+ const x0=a.left+a.width/2-32,y0=a.top+a.height/2-32,x1=b.left+b.width/2-32,y1=b.top+b.height/2-32,mx=(x0+x1)/2,my=Math.min(y0,y1)-120;
+ f.animate([{transform:`translate(${x0}px,${y0}px) scale(.6)`,opacity:0},{transform:`translate(${x0}px,${y0}px) scale(1.15)`,opacity:1,offset:.12},{transform:`translate(${mx}px,${my}px) scale(1) rotate(-12deg)`,offset:.55},{transform:`translate(${x1}px,${y1}px) scale(.35) rotate(8deg)`,opacity:.9}],{duration:750,easing:'cubic-bezier(.45,0,.3,1)',fill:'forwards'}).onfinish=()=>f.remove();return 700}
+function add(n,open,from){qty=Math.min(PROD.max,qty+n);save();track('add_to_cart',{item_id:'combo',quantity:n});nudge();
+ const d=fly(from);setTimeout(()=>{$('.cartbtn').classList.remove('bump');void $('.cartbtn').offsetWidth;$('.cartbtn').classList.add('bump')},d);
  if(open)openCart('cart');else toast('<b>Комбо Kokoro</b> в корзине','Оформить')}
 let tEl,tT;function toast(h,act){if(!tEl){tEl=el('div','toast',document.body);tEl.setAttribute('role','status')}
  tEl.innerHTML=`<span>${h}</span>`+(act?`<button type="button">${act}</button>`:'');act&&($('button',tEl).onclick=()=>{tEl.classList.remove('on');openCart('form')});
@@ -271,7 +275,7 @@ function lineItem(){return `<div class="ci"><div class="th"><img src="${S}bucket
  <div class="q"><div><button type="button" data-cq="-1" aria-label="Меньше">−</button><output aria-live="polite">${qty}</output><button type="button" data-cq="1" aria-label="Больше" ${qty>=PROD.max?'disabled':''}>+</button></div><strong>${som(qty*PROD.price)}</strong></div></div></div>`}
 function render(){
  if(view==='cart'){head.textContent='Корзина';
-  body.innerHTML=qty?lineItem():`<div class="empty"><img src="${S}bucketfront.webp" alt=""><b>Корзина пока пустая</b><p>Добавьте комбо Kokoro: 25 крылышек, картошка и три соуса.</p></div>`;
+  body.innerHTML=qty?lineItem():`<div class="empty"><img src="${S}bucketfront.webp" alt=""><b>Корзина пока пустая</b><p>Добавьте комбо Kokoro: 25 крылышек, картошка и три соуса.</p>${prev()?`<button class="btn ghost again" type="button" data-again>Повторить прошлый заказ · ${prev()} шт.</button>`:''}</div>`;
   foot.innerHTML=qty?`<div class="sum"><span>Итого</span><b>${som(qty*PROD.price)}</b></div><div class="dl">${CLOCK}<span>Доставка <b>от 1,5 часа</b>. Жарим под ваш заказ.</span></div><button class="btn" type="button" data-go="form">Оформить заказ</button>`
    :`<button class="btn" type="button" data-addc>Добавить комбо · 1 300 сом</button>`}
  else if(view==='form'){head.textContent='Оформление';
@@ -290,6 +294,7 @@ function render(){
   body.innerHTML=`<div class="ok"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><h3>Спасибо, ${esc(o.name||'')}!</h3>${(o.pay||'').startsWith('QR')?`<p>Последний шаг: нажмите «Отправить заказ в WhatsApp» и <b>приложите скриншот чека</b>. Как только увидим оплату, начнём жарить. Доставим <b>от 1,5 часа</b>.</p>`:`<p>Мы позвоним на ${esc(o.tel||'')}, чтобы подтвердить заказ. Доставим <b>от 1,5 часа</b>.</p>`}<span class="num">Заказ № ${esc(o.num||'')}</span></div>`;
   foot.innerHTML=`${CFG.wa?`<a class="btn" href="${waLink(o)}" target="_blank" rel="noopener">Отправить заказ в WhatsApp</a>`:''}<button class="btn ghost" type="button" data-close>Готово</button>`}
  badge()}
+function prev(){const o=ls.get('kk_last',null);return o&&o.qty?Math.min(PROD.max,+o.qty||0):0}
 function qrBlock(){return `<img src="${CFG.pay.qr}" alt="QR-код для оплаты через MBANK или ELQR" width="280"><p>1. Отсканируйте QR в любом банковском приложении Кыргызстана и переведите <b>${som(qty*PROD.price)}</b>.<br>Получатель: <b>${CFG.pay.name}</b>, MBANK <b style="white-space:nowrap">${CFG.pay.tel}</b>.<br>2. Сделайте скриншот чека.<br>3. Нажмите «Я оплатил» и отправьте заказ со скрином в WhatsApp.</p>`}
 function waLink(o){return 'https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(o.text||'')}
 function send(){const f=$('.f',body),err=$('.err',foot);let bad=null;
@@ -299,29 +304,46 @@ function send(){const f=$('.f',body),err=$('.err',foot);let bad=null;
  const v=Object.fromEntries(new FormData(f));ls.set('kk_info',{name:v.name,tel:v.tel,addr:v.addr,flat:v.flat,floor:v.floor});
  const num='K-'+String(Date.now()).slice(-5);const qrPay=(v.pay||'').startsWith('QR');
  const text=`Заказ ${num} с сайта Kokoro Chicken\n${PROD.name} × ${qty} = ${som(qty*PROD.price)}\n(${PROD.desc})\n\nИмя: ${v.name}\nТелефон: ${v.tel}\nАдрес: ${v.addr}${v.flat?', кв./подъезд '+v.flat:''}${v.floor?', этаж '+v.floor:''}\nОплата: ${qrPay?`QR MBANK. Оплатил(а) ${som(qty*PROD.price)}, скрин чека прикладываю ниже`:'наличными курьеру'}${v.note?'\nКомментарий: '+v.note:''}`;
- const o={num,name:v.name,tel:v.tel,text,total:qty*PROD.price,pay:v.pay,at:new Date().toISOString()};
+ const o={num,qty,name:v.name,tel:v.tel,text,total:qty*PROD.price,pay:v.pay,at:new Date().toISOString()};
  ls.set('kk_last',o);const all=ls.get('kk_orders',[]);all.push(o);ls.set('kk_orders',all.slice(-20));
  track('purchase',{transaction_id:num,value:o.total,currency:'KGS'});
  if(CFG.wa){try{window.open(waLink(o),'_blank')}catch(_){}}
- qty=0;save();view='ok';render()}
+ qty=0;save();view='ok';render();burst()}
 cart.addEventListener('click',e=>{const t=e.target.closest('button,[data-close]');if(!t)return;
  if(t.matches('[data-close]')){closeCart();return}
  if(t.dataset.cq){qty=Math.max(0,Math.min(PROD.max,qty+ +t.dataset.cq));save();render();return}
  if(t.dataset.go){view=t.dataset.go;render();return}
- if(t.matches('[data-addc]')){add(1,false);render();return}
+ if(t.matches('[data-addc]')){add(1,false,t);render();return}
+ if(t.matches('[data-again]')){qty=prev();save();view='form';render();return}
  if(t.matches('[data-send]'))send()});
 cart.addEventListener('change',e=>{if(e.target.name==='pay'){const qr=e.target.value.startsWith('QR'),q=$('.qrpay',cart),b=$('[data-send]',cart);if(q)q.hidden=!qr;if(b)b.textContent=qr?'Я оплатил, отправить заказ':'Подтвердить заказ'}});
 $$('[data-cart]').forEach(b=>b.addEventListener('click',()=>openCart('cart')));
-$$('[data-checkout]').forEach(b=>b.addEventListener('click',()=>{if(!qty)add(1,false);openCart('form')}));
+$$('[data-checkout],[data-mbar]').forEach(b=>b.addEventListener('click',()=>{if(!qty)add(1,false);openCart(b.matches('[data-mbar]')&&qty>1?'cart':'form')}));
 $$('[data-add]').forEach(b=>b.addEventListener('click',()=>{if(!qty)add(1,false);openCart('cart')}));
 const out=$('.s4 .step output');let sq=1;
 $$('.s4 .step button').forEach(b=>b.addEventListener('click',()=>{sq=Math.max(1,Math.min(9,sq+ +b.dataset.q));out.textContent=sq}));
-$('[data-add-step]').addEventListener('click',()=>{add(sq,false)});
+$('[data-add-step]').addEventListener('click',e=>{add(sq,false,e.currentTarget)});
+
+/* ---------- салют после заказа ---------- */
+function burst(){if(RM)return;const b=$('.ok .tick',cart),r=b?b.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};
+ const cx=r.left+r.width/2,cy=r.top+r.height/2,C=['#ff5a0a','#ffb020','#fff3e4','#ff8a3d','#ffd166'];
+ for(let i=0;i<46;i++){const p=el('div','burst',document.body),a=Math.random()*Math.PI*2,v=rnd(110,320),dx=Math.cos(a)*v,dy=Math.sin(a)*v-120;
+  p.style.background=C[i%C.length];if(i%3===0)p.style.borderRadius='50%';
+  p.animate([{transform:`translate(${cx}px,${cy}px) rotate(0) scale(1)`,opacity:1},{transform:`translate(${cx+dx}px,${cy+dy+260}px) rotate(${rnd(-540,540)}deg) scale(.6)`,opacity:0}],{duration:rnd(1100,1700),easing:'cubic-bezier(.15,.7,.4,1)',delay:rnd(0,120),fill:'forwards'}).onfinish=()=>p.remove()}}
+
+/* ---------- нижняя панель на телефоне ---------- */
+function bar(){const mb=$('.mbar'),mbb=$('[data-mbar]');if(!mb)return;let off;try{off=!introDone||cartOpen()||idx===3}catch(_){return}
+ mb.classList.toggle('off',off);document.body.classList.toggle('bar',!off);mbb.textContent=qty?`Оформить · ${qty}`:'Заказать'}
+
+/* ---------- мягкое напоминание о корзине ---------- */
+let idleT,nudged=false;
+function nudge(){clearTimeout(idleT);if(nudged||!qty)return;idleT=setTimeout(()=>{if(qty&&!cartOpen()&&!document.hidden){nudged=true;toast(`Комбо ждёт в корзине: <b>${som(qty*PROD.price)}</b>`,'Оформить')}},40000)}
+['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,nudge,{passive:true}));
 
 /* ---------- старт ---------- */
 place();fit();badge();secs.forEach((s,k)=>{s.inert=k!==0;s.setAttribute('aria-hidden',k!==0)});
 moveLine();document.fonts&&document.fonts.ready.then(()=>{moveLine();fit()});
 if(!intro)build(0);
-tick();
+tick();bar();nudge();
 window.__menu={goTo,step,build,get idx(){return idx},endIntro};
 })();
