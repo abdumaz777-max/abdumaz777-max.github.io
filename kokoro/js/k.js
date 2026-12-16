@@ -304,6 +304,9 @@ function render(){
 function prev(){const o=ls.get('kk_last',null);return o&&o.qty?Math.min(PROD.max,+o.qty||0):0}
 function qrBlock(){return `<img src="${CFG.pay.qr}" alt="QR-код для оплаты через MBANK или ELQR" width="280"><p>1. Отсканируйте QR в любом банковском приложении Кыргызстана и переведите <b>${som(qty*PROD.price)}</b>.<br>Получатель: <b>${CFG.pay.name}</b>, MBANK <b style="white-space:nowrap">${CFG.pay.tel}</b>.<br>2. Сделайте скриншот чека в MBANK и прикрепите его ниже.<br>3. Нажмите «Я оплатил»: заказ и чек уйдут нам в WhatsApp.</p>
  <label class="rcpt${rcpt?' has':''}"><input type="file" name="rcpt" accept="image/*"><span class="rc-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5 12.6 20a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"/></svg><span>${rcpt?'Чек прикреплён · заменить':'Прикрепить чек из MBANK'}</span></span><img class="rc-p" alt="Чек об оплате" ${rcpt?`src="${rcptURL}"`:'hidden'}></label>`}
+function warn(h,t){let w=$('.warn',cart);if(!w){w=el('div','warn',$('.cart-panel',cart));w.setAttribute('role','alertdialog');w.setAttribute('aria-modal','true')}
+ w.innerHTML=`<div class="w-box"><div class="w-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4.5M12 17.5v.01"/></svg></div><h4>${h}</h4><p>${t}</p><button class="btn" type="button" data-pick>Прикрепить чек</button><button class="btn ghost" type="button" data-wclose>Понятно</button></div>`;
+ w.classList.add('on');setTimeout(()=>{const b=$('[data-pick]',w);b&&b.focus()},50)}
 function shareRcpt(o){if(!rcpt||!navigator.canShare)return false;const f=new File([rcpt],`chek-${o.num}.${(rcpt.type.split('/')[1]||'jpg').replace('jpeg','jpg')}`,{type:rcpt.type||'image/jpeg'});
  if(!navigator.canShare({files:[f]}))return false;navigator.share({files:[f],text:o.text}).catch(()=>{});return true}
 function waLink(o){return 'https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(o.text||'')}
@@ -311,7 +314,7 @@ function send(){const f=$('.f',body),err=$('.err',foot);let bad=null;
  $$('input[required]',f).forEach(i=>{const v=i.value.trim(),ok=i.name==='tel'?v.replace(/\D/g,'').length>=9:v.length>=2;i.classList.toggle('bad',!ok);if(!ok&&!bad)bad=i});
  if(bad){err.textContent=bad.name==='tel'?'Укажите номер телефона полностью':'Заполните имя и адрес';bad.focus();return}
  if(!f.agree.checked){err.textContent='Нужно согласие с политикой конфиденциальности';return}
- if(f.pay.value.startsWith('QR')&&!rcpt){err.textContent='Прикрепите скриншот чека из MBANK';const r=$('.rcpt',f);r&&(r.classList.add('bad'),r.scrollIntoView({block:'center',behavior:'smooth'}));return}
+ if(f.pay.value.startsWith('QR')&&!rcpt){err.textContent='Прикрепите чек об оплате';const r=$('.rcpt',f);r&&(r.classList.add('bad'),r.scrollIntoView({block:'center',behavior:'smooth'}));warn('Без чека заказ не отправить','Прикрепите чек об оплате: <b>скриншот из MBANK</b> или <b>фото настоящего чека</b>. Без чека мы не сможем проверить оплату.');return}
  const v=Object.fromEntries(new FormData(f));ls.set('kk_info',{name:v.name,tel:v.tel,addr:v.addr,flat:v.flat,floor:v.floor});
  const num='K-'+String(Date.now()).slice(-5);const qrPay=(v.pay||'').startsWith('QR');
  const text=`Заказ ${num} с сайта Kokoro Chicken\n${PROD.name} × ${qty} = ${som(qty*PROD.price)}\n(${PROD.desc})\n\nИмя: ${v.name}\nТелефон: ${v.tel}\nАдрес: ${v.addr}${v.flat?', кв./подъезд '+v.flat:''}${v.floor?', этаж '+v.floor:''}\nОплата: ${qrPay?`QR MBANK. Оплатил(а) ${som(qty*PROD.price)}, чек из MBANK прикладываю`:'наличными курьеру'}${v.note?'\nКомментарий: '+v.note:''}`;
@@ -328,9 +331,10 @@ cart.addEventListener('click',e=>{const t=e.target.closest('button,[data-close]'
  if(t.matches('[data-addc]')){add(1,false,t);render();return}
  if(t.matches('[data-again]')){qty=prev();save();view='form';render();return}
  if(t.matches('[data-send]'))send();
+ if(t.matches('[data-pick],[data-wclose]')){const w=$('.warn',cart);w&&w.classList.remove('on');if(t.matches('[data-pick]')){const i=$('input[name=rcpt]',cart);i&&i.click()}return}
  if(t.matches('[data-share]'))shareRcpt(ls.get('kk_last',{}))});
 cart.addEventListener('change',e=>{if(e.target.name==='rcpt'){const fl=e.target.files&&e.target.files[0],l=e.target.closest('.rcpt'),err=$('.err',foot);
-  if(!fl)return;if(!/^image\//.test(fl.type)||fl.size>15e6){err&&(err.textContent='Нужна картинка (скриншот чека) до 15 МБ');return}
+  if(!fl)return;if(!/^image\//.test(fl.type)||fl.size>15e6){e.target.value='';warn(fl.size>15e6?'Файл слишком большой':'Это не фото чека',fl.size>15e6?'Выберите картинку до 15 МБ: скриншот из MBANK или фото чека.':'Можно прикрепить только картинку: <b>скриншот из MBANK</b> или <b>фото настоящего чека</b>.');return}
   rcptURL&&URL.revokeObjectURL(rcptURL);rcpt=fl;rcptURL=URL.createObjectURL(fl);const im=$('.rc-p',l);im.src=rcptURL;im.hidden=false;
   l.classList.add('has');l.classList.remove('bad');$('.rc-b span',l).textContent='Чек прикреплён · заменить';err&&(err.textContent='');return}
  if(e.target.name==='pay'){const qr=e.target.value.startsWith('QR'),q=$('.qrpay',cart),b=$('[data-send]',cart);if(q)q.hidden=!qr;if(b)b.textContent=qr?'Я оплатил, отправить заказ':'Подтвердить заказ'}});
