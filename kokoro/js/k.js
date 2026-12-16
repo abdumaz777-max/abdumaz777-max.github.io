@@ -130,22 +130,22 @@ sauce(sc){
 },
 combo(sc){
  el('div','shadow',sc).style.cssText='left:150px;top:640px;width:760px;height:110px';
- const cnt=el('div','chip kc',sc,'<i></i><span>0</span>');cnt.style.left=(mobile()?115:80)+'px';cnt.style.top='240px';
+ const cnt=el('div','chip kc',sc,'<i></i><span>0</span>');cnt.style.left=(mobile()?150:80)+'px';cnt.style.top='240px';
  A(cnt,[{opacity:0},{opacity:1}],{delay:500,duration:300});
  const bk=el('div','',sc);Object.assign(bk.style,{position:'absolute',left:'0',top:'0',width:'1000px',height:'800px'});
  const bx=420-198.5,by=262;abs(bk,'bucketback',bx,by,397);const W=el('div','st',bk);abs(bk,'bucketfront',bx,by+36,397);
  A(bk,[{transform:'translateY(-760px)',easing:GRAV},{transform:'translateY(0) scale(1.03,.96)',offset:.8,easing:'ease-out'},{transform:'none'}],{duration:620});
- const wp=[[300,296],[372,300],[452,302],[532,298],[330,272],[410,276],[490,276],[560,280],[285,270],[360,246],[440,238],[515,248],[400,214]];
- wp.forEach(([x,y],i)=>{const p=at(W,x,y);img(p,'wing'+((i%3)+1)+'f',150,rnd(-35,35));fall(p,{h:620,dx:rnd(-80,80),r0:rnd(-150,150),delay:640+i*85,dur:560})});
- counter($('span',cnt),0,25,640,85*13+500,v=>Math.round(v)+' крылышек');
+ const P='img/p/';
+ const pimg=(parent,src,w,rot,flip)=>{const i=el('img','',parent);i.src=P+src+'.webp';i.alt='';i.decoding='async';Object.assign(i.style,{position:'absolute',left:'0',top:'0',width:w+'px',transform:`translate(-50%,-50%) rotate(${rot||0}deg)${flip?' scaleX(-1)':''}`,filter:'drop-shadow(0 10px 14px rgba(0,0,0,.45))'});return i};
+ [[335,262,290,-14,0],[505,258,290,12,1],[420,222,300,-2,0],[372,205,220,-24,1],[470,200,220,18,0]].forEach(([x,y,w,r,f],i)=>{const p=at(W,x,y);pimg(p,'wings',w,r,f);fall(p,{h:640,dx:rnd(-80,80),r0:rnd(-60,60),delay:640+i*180,dur:600})});
+ counter($('span',cnt),0,25,640,180*5+500,v=>Math.round(v)+' крылышек');
  const box=el('div','',sc);Object.assign(box.style,{position:'absolute',left:'600px',top:'352px',width:'280px',height:'320px'});
  abs(box,'boxback',28,15,224);const BW=el('div','st',box);abs(box,'boxfront',14,120,253);
  A(box,[{transform:'translateX(520px) rotate(14deg)',opacity:0},{opacity:1,offset:.2},{transform:'translateX(-12px) rotate(-2deg)',offset:.75},{transform:'none',opacity:1}],{delay:1700,duration:700,easing:'cubic-bezier(.2,.8,.3,1)'});
- [[66,96,-76],[96,80,-96],[124,72,-84],[152,78,-102],[182,88,-80],[210,104,-100],[110,104,-70],[168,108,-108],[80,120,-92],[196,124,-86]].forEach(([x,y,r],i)=>{const p=at(BW,x,y);img(p,'wedgeb',120,r);
-  A(p,[{transform:'translateY(150px)'},{transform:'translateY(-8px)',offset:.7},{transform:'none'}],{delay:2150+i*45,duration:460,easing:'ease-out'})});
- const cols=[['#ffc531','#ffe48f'],['#7d2410','#c34a26'],['#f6efdf','#ffffff']];
- cols.forEach(([c,h],k)=>{const p=at(sc,300+k*125,700);p.innerHTML=`<svg width="120" height="120" viewBox="0 0 200 200" style="position:absolute;left:0;top:0;transform:translate(-50%,-50%);overflow:visible"><ellipse cx="100" cy="60" rx="84" ry="20" fill="${c}"/><ellipse cx="80" cy="56" rx="34" ry="6" fill="${h}" opacity=".7"/><path d="M16 60 A84 20 0 0 0 184 60 L163 178 Q100 192 37 178 Z" fill="#fff8ee"/><path d="M27 116 Q100 132 173 116 L170 140 Q100 156 30 140Z" fill="#ff5a0a"/><ellipse cx="100" cy="60" rx="84" ry="20" fill="none" stroke="#fffaf2" stroke-width="6"/></svg>`;
-  A(p,[{transform:'scale(0) translateY(40px)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.6},{transform:'none',opacity:1}],{delay:2500+k*130,duration:480,easing:'ease-out'})});
+ [[140,92,270,-4,0],[150,66,210,8,1]].forEach(([x,y,w,r,f],i)=>{const p=at(BW,x,y);pimg(p,'wedges',w,r,f);
+  A(p,[{transform:'translateY(170px)'},{transform:'translateY(-10px)',offset:.7},{transform:'none'}],{delay:2150+i*120,duration:520,easing:'ease-out'})});
+ [['garlic',255,700],['bbq',430,712],['cheese',605,700]].forEach(([n,x,y],k)=>{const p=at(sc,x,y);pimg(p,n,180,0);
+  A(p,[{transform:'scale(0) translateY(40px)',opacity:0},{transform:'scale(1.12)',opacity:1,offset:.6},{transform:'none',opacity:1}],{delay:2500+k*130,duration:480,easing:'ease-out'})});
  const st=at(sc,mobile()?790:820,mobile()?200:220);st.innerHTML='<div class="c" style="width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ff8a2a,#ff5a0a 60%,#d9430b);display:grid;place-items:center;text-align:center;box-shadow:0 14px 40px rgba(255,90,10,.5),inset 0 0 0 5px rgba(255,255,255,.85),inset 0 0 0 9px #ff5a0a,inset 0 0 0 11px rgba(255,255,255,.5);font:800 34px Unbounded,Arial;color:#fff;line-height:1.05">1 300<br><span style="font-size:18px;font-weight:700">сом</span></div>';
  A(st,[{transform:'scale(2.4) rotate(-40deg)',opacity:0},{transform:'scale(.92) rotate(-10deg)',opacity:1,offset:.7},{transform:'scale(1) rotate(-12deg)',opacity:1}],{delay:2850,duration:480,easing:'ease-in'});
  steam(sc,[360,440,520],230,2300);
@@ -242,7 +242,7 @@ if(intro){const sc=$('.i-sc',intro);bag=[];
  const g=el('div','',sc);Object.assign(g.style,{position:'absolute',inset:'0'});const bx=500-180,by=250;
  abs(g,'bucketback',bx,by,360);const W=el('div','st',g);abs(g,'bucketfront',bx,by+33,360);
  A(g,[{transform:'translateY(120px) scale(.4)',opacity:0},{transform:'translateY(-14px) scale(1.04)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:650,easing:'cubic-bezier(.2,.9,.3,1)'});
- [[380,290],[450,296],[520,292],[600,290],[410,262],[490,262],[570,264],[440,232],[530,234],[485,206]].forEach(([x,y],i)=>{const p=at(W,x,y);img(p,'wing'+((i%3)+1)+'f',140,rnd(-35,35));fall(p,{h:600,dx:rnd(-120,120),r0:rnd(-180,180),delay:650+i*120,dur:560})});
+ [[400,268,270,-12,0],[600,262,270,12,1],[500,228,280,0,0],[455,205,200,-20,1],[550,200,200,16,0]].forEach(([x,y,w,r,f],i)=>{const p=at(W,x,y);const im=el('img','',p);im.src='img/p/wings.webp';im.alt='';Object.assign(im.style,{position:'absolute',left:'0',top:'0',width:w+'px',transform:`translate(-50%,-50%) rotate(${r}deg)${f?' scaleX(-1)':''}`,filter:'drop-shadow(0 10px 14px rgba(120,30,0,.35))'});fall(p,{h:600,dx:rnd(-120,120),r0:rnd(-90,90),delay:650+i*200,dur:600})});
  steam(sc,[430,500,570],220,1700);bag=null;
  $('.i-skip',intro).addEventListener('click',endIntro);intro.addEventListener('click',e=>{if(e.target===intro)endIntro()});
  setTimeout(endIntro,3200)}
