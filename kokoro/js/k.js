@@ -130,7 +130,7 @@ sauce(sc){
 },
 combo(sc){
  el('div','shadow',sc).style.cssText='left:150px;top:640px;width:760px;height:110px';
- const cnt=el('div','chip kc',sc,'<i></i><span>0</span>');cnt.style.left=(mobile()?150:80)+'px';cnt.style.top='240px';
+ const cnt=el('div','chip kc',sc,'<i></i><span>0</span>');cnt.style.left=(mobile()?190:80)+'px';cnt.style.top='240px';
  A(cnt,[{opacity:0},{opacity:1}],{delay:500,duration:300});
  const bk=el('div','',sc);Object.assign(bk.style,{position:'absolute',left:'0',top:'0',width:'1000px',height:'800px'});
  const bx=420-198.5,by=262;abs(bk,'bucketback',bx,by,397);const W=el('div','st',bk);abs(bk,'bucketfront',bx,by+36,397);
@@ -139,14 +139,16 @@ combo(sc){
  const pimg=(parent,src,w,rot,flip)=>{const i=el('img','',parent);i.src=P+src+'.webp';i.alt='';i.decoding='async';Object.assign(i.style,{position:'absolute',left:'0',top:'0',width:w+'px',transform:`translate(-50%,-50%) rotate(${rot||0}deg)${flip?' scaleX(-1)':''}`,filter:'drop-shadow(0 10px 14px rgba(0,0,0,.45))'});return i};
  [[335,262,290,-14,0],[505,258,290,12,1],[420,222,300,-2,0],[372,205,220,-24,1],[470,200,220,18,0]].forEach(([x,y,w,r,f],i)=>{const p=at(W,x,y);pimg(p,'wings',w,r,f);fall(p,{h:640,dx:rnd(-80,80),r0:rnd(-60,60),delay:640+i*180,dur:600})});
  counter($('span',cnt),0,25,640,180*5+500,v=>Math.round(v)+' крылышек');
- const box=el('div','',sc);Object.assign(box.style,{position:'absolute',left:'600px',top:'352px',width:'280px',height:'320px'});
+ const box=el('div','',sc);Object.assign(box.style,{position:'absolute',left:(mobile()?'565px':'600px'),top:'352px',width:'280px',height:'320px'});
  abs(box,'boxback',28,15,224);const BW=el('div','st',box);abs(box,'boxfront',14,120,253);
  A(box,[{transform:'translateX(520px) rotate(14deg)',opacity:0},{opacity:1,offset:.2},{transform:'translateX(-12px) rotate(-2deg)',offset:.75},{transform:'none',opacity:1}],{delay:1700,duration:700,easing:'cubic-bezier(.2,.8,.3,1)'});
  [[140,92,270,-4,0],[150,66,210,8,1]].forEach(([x,y,w,r,f],i)=>{const p=at(BW,x,y);pimg(p,'wedges',w,r,f);
   A(p,[{transform:'translateY(170px)'},{transform:'translateY(-10px)',offset:.7},{transform:'none'}],{delay:2150+i*120,duration:520,easing:'ease-out'})});
- [['garlic',255,700],['bbq',430,712],['cheese',605,700]].forEach(([n,x,y],k)=>{const p=at(sc,x,y);pimg(p,n,180,0);
+ (mobile()?[['garlic',290,700],['bbq',440,712],['cheese',590,700]]:[['garlic',255,700],['bbq',430,712],['cheese',605,700]]).forEach(([n,x,y],k)=>{const p=at(sc,x,y);pimg(p,n,180,0);
   A(p,[{transform:'scale(0) translateY(40px)',opacity:0},{transform:'scale(1.12)',opacity:1,offset:.6},{transform:'none',opacity:1}],{delay:2500+k*130,duration:480,easing:'ease-out'})});
- const st=at(sc,mobile()?790:820,mobile()?200:220);st.innerHTML='<div class="c" style="width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ff8a2a,#ff5a0a 60%,#d9430b);display:grid;place-items:center;text-align:center;box-shadow:0 14px 40px rgba(255,90,10,.5),inset 0 0 0 5px rgba(255,255,255,.85),inset 0 0 0 9px #ff5a0a,inset 0 0 0 11px rgba(255,255,255,.5);font:400 34px Dela Gothic One,Unbounded,Arial;color:#fff;line-height:1.05">1 300<br><span style="font-size:18px;font-weight:700">сом</span></div>';
+ const hl=at(sc,mobile()?268:150,mobile()?560:520);const hi=el('img','halal-st',hl);hi.src='img/halal.webp';hi.alt='Халяль';Object.assign(hi.style,{position:'absolute',left:'0',top:'0',width:(mobile()?130:150)+'px',transform:'translate(-50%,-50%) rotate(-10deg)'});
+ A(hl,[{transform:'scale(2.2)',opacity:0},{transform:'scale(.92)',opacity:1,offset:.7},{transform:'none',opacity:1}],{delay:3150,duration:420,easing:'ease-in'});
+ const st=at(sc,mobile()?765:820,mobile()?200:220);st.innerHTML='<div class="c" style="width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ff8a2a,#ff5a0a 60%,#d9430b);display:grid;place-items:center;text-align:center;box-shadow:0 14px 40px rgba(255,90,10,.5),inset 0 0 0 5px rgba(255,255,255,.85),inset 0 0 0 9px #ff5a0a,inset 0 0 0 11px rgba(255,255,255,.5);font:400 34px Dela Gothic One,Unbounded,Arial;color:#fff;line-height:1.05">1 300<br><span style="font-size:18px;font-weight:700">сом</span></div>';
  A(st,[{transform:'scale(2.4) rotate(-40deg)',opacity:0},{transform:'scale(.92) rotate(-10deg)',opacity:1,offset:.7},{transform:'scale(1) rotate(-12deg)',opacity:1}],{delay:2850,duration:480,easing:'ease-in'});
  steam(sc,[360,440,520],230,2300);
 },
@@ -173,7 +175,7 @@ function fit(){const m=mobile();$$('.stage').forEach(st=>{const sc=st.firstEleme
  if(m&&cp){const H=innerHeight,top=Math.max(cp.offsetTop+cp.offsetHeight+4,H*.42),bot=Math.max(44,H*.055)+(sec.classList.contains('s4')?0:80);st.style.top=top+'px';st.style.bottom=bot+'px';st.style.height='auto'}
  else{st.style.top=st.style.bottom=st.style.height=''}
  const w=st.clientWidth,h=st.clientHeight;
- const k=m?Math.min(w/800,h/680):Math.min(w/1000,h/800);sc.style.transform=`translate(-50%,-50%) scale(${k})`});
+ const cb=sc.dataset.scene==='combo',k=m?(cb?Math.min(w/700,h/640):Math.min(w/800,h/680)):Math.min(w/1000,h/800)*(cb?1.1:1);sc.style.transform=`translate(-50%,-50%) scale(${k})`+(cb?(m?' translate(-20px,-10px)':' translate(-10px,-45px)'):'')});
  const isc=$('#intro .i-sc');if(isc){const k=Math.min(innerWidth/1000,innerHeight/800)*(mobile()?1.25:1);isc.style.transform=`translate(-50%,-56%) scale(${k})`}}
 
 /* ---------- сборка секции ---------- */
