@@ -169,7 +169,10 @@ clock(sc){
 }};
 
 /* ---------- масштаб сцен ---------- */
-function fit(){const m=mobile();$$('.stage').forEach(st=>{const sc=st.firstElementChild,w=st.clientWidth,h=st.clientHeight;
+function fit(){const m=mobile();$$('.stage').forEach(st=>{const sc=st.firstElementChild,sec=st.closest('.sec'),cp=sec&&$('.copy',sec);
+ if(m&&cp){const H=innerHeight,top=Math.max(cp.offsetTop+cp.offsetHeight+4,H*.42),bot=Math.max(44,H*.055)+(sec.classList.contains('s4')?0:80);st.style.top=top+'px';st.style.bottom=bot+'px';st.style.height='auto'}
+ else{st.style.top=st.style.bottom=st.style.height=''}
+ const w=st.clientWidth,h=st.clientHeight;
  const k=m?Math.min(w/800,h/680):Math.min(w/1000,h/800);sc.style.transform=`translate(-50%,-50%) scale(${k})`});
  const isc=$('#intro .i-sc');if(isc){const k=Math.min(innerWidth/1000,innerHeight/800)*(mobile()?1.25:1);isc.style.transform=`translate(-50%,-56%) scale(${k})`}}
 
