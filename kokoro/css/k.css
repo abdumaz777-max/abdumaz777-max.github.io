@@ -89,6 +89,16 @@ img{display:block;max-width:none}
 .foot{margin-top:calc(34*var(--u));font-size:calc(13*var(--u));color:var(--muted);display:flex;gap:calc(18*var(--u));flex-wrap:wrap}
 .foot a{color:var(--muted)}
 
+/* ---------- видео готовки ---------- */
+.media{position:absolute;z-index:1;right:0;top:0;bottom:0;width:68%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
+.media video{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.media::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 50%,transparent 55%,rgba(20,10,5,.55));pointer-events:none}
+.vsec::after{background:linear-gradient(180deg,rgba(20,10,5,.8) 0%,rgba(20,10,5,0) 24%),linear-gradient(90deg,rgba(20,10,5,.94) 0%,rgba(20,10,5,.8) 34%,rgba(20,10,5,0) 58%)}
+.steps li{transition:background .35s,border-color .35s,color .35s}
+.chips.steps li.on{background:var(--or);border-color:var(--or);color:#fff;box-shadow:0 6px 24px rgba(255,90,10,.4)}
+.chips.steps li.on b{background:#fff;color:var(--or)}
+.sauces.steps li.on{border-color:var(--or);background:rgba(255,90,10,.14)}
+
 /* ---------- сцены: общие детали ---------- */
 .chip{z-index:5;position:absolute;display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:rgba(20,10,5,.75);border:1px solid rgba(255,243,228,.22);font:700 18px var(--head);color:var(--cream);white-space:nowrap;backdrop-filter:blur(6px)}
 .chip i{width:10px;height:10px;border-radius:50%;background:var(--or);box-shadow:0 0 10px var(--or)}
@@ -228,6 +238,8 @@ img{display:block;max-width:none}
  .replay{right:calc(12*var(--m));bottom:calc(14*var(--m));font-size:calc(11*var(--m));padding:calc(6*var(--m)) calc(10*var(--m))}
  .foot{font-size:calc(11*var(--m));margin-top:calc(14*var(--m));gap:calc(12*var(--m))}
  .sec.s5 .stage{height:40%}
+ .vsec::after{background:linear-gradient(180deg,rgba(20,10,5,.8) 0%,rgba(20,10,5,0) 24%)}
+ .media{top:auto;height:48%;width:100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26%);mask-image:linear-gradient(180deg,transparent 0,#000 26%)}
 }
 @media (prefers-reduced-motion:reduce){
  .track,.tabs .line,#intro{transition:none}

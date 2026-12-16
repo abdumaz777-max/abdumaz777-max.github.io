@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kokoro Chicken: комбо 25 крылышек, картошка и 3 соуса за 1 300 сом</title>
 <meta name="description" content="Kokoro Chicken: хрустящие крылышки, картошка по-деревенски и три соуса. Комбо из 25 крылышек, 1 кг картошки и трёх соусов по 100 г за 1 300 сом. Доставка от 1,5 часа.">
-<meta name="claude:search" content="Сайт доставки Kokoro Chicken. Оранжевая заставка, где крылышки падают в фирменное ведро Kokoro, затем пошаговое меню: крылышки жарятся во фритюре, картошка по-деревенски режется и запекается, три соуса готовятся в стаканчиках, комбо за 1 300 сом собирается в ведро, корзина и оформление заказа с доставкой от 1,5 часа.">
+<meta name="claude:search" content="Сайт доставки Kokoro Chicken. Оранжевая заставка, где крылышки падают в фирменное ведро Kokoro, затем пошаговое меню: настоящие видео готовки: крылышки в панировке жарятся в масле, картошку по-деревенски режут и обжаривают, готовятся соусы, комбо за 1 300 сом собирается в ведро, корзина и оформление заказа с доставкой от 1,5 часа.">
 <link rel="canonical" href="https://abdumaz777-max.github.io/kokoro/">
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -24,7 +24,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" href="img/s/bucketfront.webp" as="image">
-<link rel="stylesheet" href="css/k.css?v=1">
+<link rel="preload" href="vid/wings.mp4" as="video" type="video/mp4">
+<link rel="stylesheet" href="css/k.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Kokoro Chicken","url":"https://abdumaz777-max.github.io/kokoro/","logo":"https://abdumaz777-max.github.io/kokoro/img/logo.png","image":"https://abdumaz777-max.github.io/kokoro/img/og.jpg","servesCuisine":["Жареная курица","Фастфуд"],"priceRange":"1300 KGS","acceptsReservations":false,
 "hasMenu":{"@type":"Menu","name":"Меню Kokoro Chicken","hasMenuSection":{"@type":"MenuSection","name":"Комбо","hasMenuItem":{"@type":"MenuItem","name":"Комбо Kokoro","description":"25 крылышек, 1 кг картошки по-деревенски и три соуса по 100 г: сырный, барбекю и чесночный","offers":{"@type":"Offer","price":"1300","priceCurrency":"KGS","availability":"https://schema.org/InStock"}}}}}
@@ -57,13 +58,13 @@
 
 <main class="track">
 
-<section class="sec s1" data-reveal="2.1" aria-label="Крылышки">
- <div class="stage" role="img" aria-label="Крылышки падают в кипящее масло и становятся золотыми"><div class="sc" data-scene="fry"></div></div>
+<section class="sec s1 vsec" data-reveal="0.9" data-steps="0,3,6.5" aria-label="Крылышки">
+ <div class="media" role="img" aria-label="Крылышки обваливают в панировке, жарят в масле, и готовое крылышко падает в специи"><video muted playsinline loop preload="auto" poster="vid/wings.jpg"><source src="vid/wings.mp4" type="video/mp4"></video></div>
  <div class="copy">
   <span class="eyebrow">Готовим · 01</span>
   <h1 class="title">Хрустящие<br><em>крылышки</em></h1>
-  <p class="desc">Маринуем 12 часов в специях, дважды обваливаем в панировке и жарим во фритюре до золотой корочки.</p>
-  <ul class="chips"><li><b>1</b>Маринад 12 ч</li><li><b>2</b>Двойная панировка</li><li><b>3</b>Фритюр 170°</li></ul>
+  <p class="desc">Маринуем 12 часов в специях, обваливаем в панировке и жарим в раскалённом масле до золотой хрустящей корочки.</p>
+  <ul class="chips steps"><li><b>1</b>Панировка</li><li><b>2</b>Жарим в масле</li><li><b>3</b>Специи и готово</li></ul>
   <div class="row"><button class="btn" type="button" data-add>Заказать комбо · 1 300 сом</button></div>
   <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>В комбо 25 крылышек · доставка от 1,5 часа</p>
  </div>
@@ -71,13 +72,13 @@
  <button class="chev" type="button" aria-label="Дальше: картошка"><svg viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l15 15L32 2"/></svg></button>
 </section>
 
-<section class="sec s2" data-reveal="2.0" aria-label="Картошка по-деревенски">
- <div class="stage" role="img" aria-label="Картошку режут дольками, посыпают специями и запекают"><div class="sc" data-scene="potato"></div></div>
+<section class="sec s2 vsec" data-reveal="0.9" data-steps="0,3,6.5" aria-label="Картошка по-деревенски">
+ <div class="media" role="img" aria-label="Картошку режут дольками и обжаривают в масле до золотой корочки"><video muted playsinline loop preload="auto" poster="vid/potato.jpg"><source src="vid/potato.mp4" type="video/mp4"></video></div>
  <div class="copy">
   <span class="eyebrow">Готовим · 02</span>
   <h2 class="title">Картошка<br><em>по-деревенски</em></h2>
-  <p class="desc">Целый килограмм. Режем дольками прямо с кожурой, посыпаем паприкой, чесноком и травами и запекаем до хруста.</p>
-  <ul class="chips"><li><b>1</b>Дольки с кожурой</li><li><b>2</b>Паприка и травы</li><li><b>3</b>Духовка 200°</li></ul>
+  <p class="desc">Целый килограмм. Режем дольками прямо с кожурой, обжариваем в масле до золотой корочки и посыпаем паприкой и травами.</p>
+  <ul class="chips steps"><li><b>1</b>Режем дольками</li><li><b>2</b>Обжариваем с кожурой</li><li><b>3</b>Золотая корочка</li></ul>
   <div class="row"><button class="btn" type="button" data-add>Заказать комбо · 1 300 сом</button></div>
   <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>В комбо 1 кг картошки</p>
  </div>
@@ -85,16 +86,16 @@
  <button class="chev" type="button" aria-label="Дальше: соусы"><svg viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l15 15L32 2"/></svg></button>
 </section>
 
-<section class="sec s3" data-reveal="2.0" aria-label="Соусы">
- <div class="stage" role="img" aria-label="Три стаканчика наполняются соусами: сырным, барбекю и чесночным"><div class="sc" data-scene="sauce"></div></div>
+<section class="sec s3 vsec" data-reveal="0.9" data-steps="0,3,6.5" aria-label="Соусы">
+ <div class="media" role="img" aria-label="Чеснок для чесночного соуса, густой соус барбекю и тянущийся плавленый сыр"><video muted playsinline loop preload="auto" poster="vid/sauce.jpg"><source src="vid/sauce.mp4" type="video/mp4"></video></div>
  <div class="copy">
   <span class="eyebrow">Готовим · 03</span>
   <h2 class="title">Три больших<br><em>соуса по 100 г</em></h2>
-  <p class="desc">Варим сами каждый день. В комбо все три.</p>
-  <ul class="sauces">
-   <li><i style="background:#ffc531"></i><b>Сырный</b><span>Плавленый сыр, сливки, щепотка паприки</span></li>
-   <li><i style="background:#8a2a10"></i><b>Барбекю</b><span>Томаты, копчёный перец, мёд</span></li>
+  <p class="desc">Готовим сами каждый день. В комбо все три.</p>
+  <ul class="sauces steps">
    <li><i style="background:#f6efdf"></i><b>Чесночный</b><span>Свежий чеснок, сметана, укроп</span></li>
+   <li><i style="background:#8a2a10"></i><b>Барбекю</b><span>Томаты, копчёный перец, мёд</span></li>
+   <li><i style="background:#ffc531"></i><b>Сырный</b><span>Плавленый сыр, сливки, щепотка паприки</span></li>
   </ul>
   <div class="row"><button class="btn" type="button" data-add>Заказать комбо · 1 300 сом</button></div>
  </div>
@@ -150,6 +151,6 @@
  </div>
 </aside>
 
-<script src="js/k.js?v=1"></script>
+<script src="js/k.js?v=2"></script>
 </body>
 </html>

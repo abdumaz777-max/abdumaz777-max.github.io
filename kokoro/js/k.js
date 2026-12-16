@@ -175,12 +175,24 @@ function fit(){const m=mobile();$$('.stage').forEach(st=>{const sc=st.firstEleme
 
 /* ---------- сборка секции ---------- */
 const secs=$$('.sec'),anims=secs.map(()=>[]);
-function build(i,force){const s=secs[i];if(!s||(s.dataset.built&&!force))return;s.dataset.built=1;
+function build(i,force){const s=secs[i];if(!s)return;const v=$('video',s);
+ if(v){secs.forEach(x=>{const o=$('video',x);if(o&&o!==v)o.pause()});
+  if(RM){s.classList.add('shown','done');return}
+  if(force||!s.dataset.built){v.currentTime=0}s.dataset.built=1;const p=v.play();p&&p.catch(()=>{});
+  setTimeout(()=>s.classList.add('shown'),+s.dataset.reveal*1000);setTimeout(()=>s.classList.add('done'),4000);return}
+ secs.forEach(x=>{const o=$('video',x);o&&o.pause()});
+ if(s.dataset.built&&!force)return;s.dataset.built=1;
  anims[i].forEach(a=>a.cancel());const sc=$('.sc',s);sc.innerHTML='';s.classList.remove('shown','done');
  bag=anims[i]=[];SCENES[sc.dataset.scene](sc);bag=null;
  const rev=+s.dataset.reveal*1000;
  if(RM){anims[i].forEach(a=>a.finish());s.classList.add('shown','done');return}
  setTimeout(()=>s.classList.add('shown'),rev);setTimeout(()=>s.classList.add('done'),4200)}
+
+/* ---------- подсветка шагов под видео ---------- */
+function tick(){const s=secs[idx],v=s&&$('video',s);
+ if(v&&s.dataset.steps){const st=s.dataset.steps.split(',').map(Number);let k=0;st.forEach((t,j)=>{if(v.currentTime>=t-.05)k=j});
+  $$('.steps li',s).forEach((li,j)=>li.classList.toggle('on',j===k&&!v.paused))}
+ requestAnimationFrame(tick)}
 
 /* ---------- шаги между секциями ---------- */
 const track_=$('.track'),tabs=$$('.tab'),line=$('.tabs .line');let idx=0,busy=false,last=0,queued=0,qt;
@@ -190,6 +202,7 @@ function goTo(i){i=Math.max(0,Math.min(secs.length-1,i));if(i===idx||busy)return
  tabs.forEach((t,k)=>{t.classList.toggle('on',k===i);t.setAttribute('aria-current',k===i?'true':'false')});moveLine();
  secs.forEach((s,k)=>{s.inert=k!==i;s.setAttribute('aria-hidden',k!==i)});
  track_.style.transform=`translateY(${-i*innerHeight}px)`;
+ {const nv=$('video',secs[i]);nv&&nv.preload!=='auto'&&(nv.preload='auto')}
  if(RM){build(i);return}busy=true;setTimeout(()=>{busy=false;build(i)},800)}
 function step(d){if(cartOpen()||introOn())return;const n=idx+d;if(n<0||n>=secs.length)return;const now=performance.now(),wait=1100-(now-last);
  if(wait>0||busy){queued=d;clearTimeout(qt);qt=setTimeout(()=>{const q=queued;queued=0;q&&step(q)},Math.max(wait,60));return}goTo(n)}
@@ -306,5 +319,6 @@ $('[data-add-step]').addEventListener('click',()=>{add(sq,false)});
 place();fit();badge();secs.forEach((s,k)=>{s.inert=k!==0;s.setAttribute('aria-hidden',k!==0)});
 moveLine();document.fonts&&document.fonts.ready.then(()=>{moveLine();fit()});
 if(!intro)build(0);
+tick();
 window.__menu={goTo,step,build,get idx(){return idx},endIntro};
 })();
